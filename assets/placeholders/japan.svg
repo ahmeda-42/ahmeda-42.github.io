@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" role="img" aria-label="Placeholder for Yokohama / internship">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2340"/>
+      <stop offset="1" stop-color="#16365c"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#f0c14d" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <rect width="800" height="1000" fill="url(#grid)"/>
+  <rect x="28" y="28" width="744" height="944" fill="none" stroke="#f0c14d" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="400.0" cy="464.0" r="28" fill="none" stroke="#f0c14d" stroke-width="2"/>
+  <path d="M 388.0 464.0 h 24 M 400.0 452.0 v 24" stroke="#f0c14d" stroke-width="2"/>
+  <text x="400.0" y="528.0" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="28">Yokohama / internship</text>
+  <text x="400.0" y="562.0" text-anchor="middle" fill="#f0c14d" font-family="ui-monospace, Menlo, monospace" font-size="16">Add photo · assets/life/japan.jpg</text>
+</svg>

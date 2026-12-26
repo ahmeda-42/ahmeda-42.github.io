@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Placeholder for Spam detector API">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2340"/>
+      <stop offset="1" stop-color="#16365c"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#f0c14d" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#g)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect x="28" y="28" width="1144" height="694" fill="none" stroke="#f0c14d" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 8"/>
+  <circle cx="600.0" cy="339.0" r="28" fill="none" stroke="#f0c14d" stroke-width="2"/>
+  <path d="M 588.0 339.0 h 24 M 600.0 327.0 v 24" stroke="#f0c14d" stroke-width="2"/>
+  <text x="600.0" y="403.0" text-anchor="middle" fill="#f7f1e3" font-family="Georgia, serif" font-size="28">Spam detector API</text>
+  <text x="600.0" y="437.0" text-anchor="middle" fill="#f0c14d" font-family="ui-monospace, Menlo, monospace" font-size="16">Add photo · assets/projects/spam-detector.jpg</text>
+</svg>

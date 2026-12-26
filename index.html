@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ahmed Alhakem · EECS @ UC Berkeley</title>
+    <meta
+      name="description"
+      content="Portfolio of Ahmed Alhakem, UC Berkeley EECS student and CalSol Electrical Project Manager. Vehicle software, embedded systems, PCB design, and robotics."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top">
+          <span class="brand-mark">AA</span>
+          Ahmed Alhakem
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          Menu
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#life">Life</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="nav-cta" href="assets/resume/Ahmed-Alhakem-Resume-Vehicle-Software.pdf">Resume</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-media">
+          <img
+            src="assets/about/excalibur-banner.jpg"
+            alt="CalSol solar car Excalibur parked on a coastal overlook"
+          />
+        </div>
+        <div class="hero-inner">
+          <div>
+            <p class="kicker">UC Berkeley EECS · Class of 2028</p>
+            <h1>Ahmed Alhakem</h1>
+            <p class="hero-lead">
+              Electrical Project Manager on CalSol, Berkeley’s solar vehicle team. I build vehicle
+              software, embedded firmware, and custom PCBs that have to work on the car, on the
+              bench, and on race day.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#projects">See selected work</a>
+              <a class="btn btn-ghost" href="#contact">Get in touch</a>
+            </div>
+          </div>
+          <aside class="hero-card">
+            <img src="assets/about/headshot.jpg" alt="Portrait of Ahmed Alhakem" />
+            <div class="hero-meta">
+              <div>
+                <span>Now</span>
+                CalSol Electrical PM
+              </div>
+              <div>
+                <span>Also</span>
+                ELENG 64 TA
+              </div>
+              <div>
+                <span>Focus</span>
+                Vehicle software
+              </div>
+              <div>
+                <span>Open</span>
+                Internships 2027
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="section-head">
+          <div>
+            <p class="kicker">About</p>
+            <h2>Hardware that talks.<br />Software that drives it.</h2>
+          </div>
+          <p>
+            I am a UC Berkeley Electrical Engineering and Computer Science student interested in
+            robotics, automotive systems, aerospace, and AI. Most of my recent work lives at the
+            boundary between a schematic, a CAN bus, and the firmware that keeps a vehicle alive.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="portrait-stack">
+            <div class="portrait-main">
+              <img src="assets/about/headshot.jpg" alt="Ahmed Alhakem in a tuxedo" />
+            </div>
+            <div class="portrait-side">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/calsol-officer.svg"
+                data-photo="assets/about/calsol-officer.jpg"
+                alt="Placeholder for a CalSol officer photo"
+              />
+            </div>
+          </div>
+          <div class="about-copy">
+            <p>
+              On CalSol I architect and integrate the low-voltage and 120V high-voltage systems for
+              the team’s 11th generation solar car. That means leading embedded C firmware, reviewing
+              KiCad schematics and layouts, and coordinating 40+ engineers across 9+ projects.
+            </p>
+            <p>
+              Before that I led the ESP32 development board used across 30+ vehicle PCBs and the
+              battery module sense board that watches voltage and temperature on 18+ Li-ion modules.
+              I also teach circuits as an ELENG 64 TA and previously supported CS 61A.
+            </p>
+            <div class="stat-row">
+              <div class="stat">
+                <strong>40+</strong>
+                <span>engineers coordinated on CalSol electrical</span>
+              </div>
+              <div class="stat">
+                <strong>30+</strong>
+                <span>PCBs running the ESP32 CAN node I led</span>
+              </div>
+              <div class="stat">
+                <strong>500+</strong>
+                <span>students in the ELENG 64 course I TA</span>
+              </div>
+            </div>
+            <div class="chip-row">
+              <span class="chip">Walnut Creek / Berkeley</span>
+              <span class="chip">English & Arabic</span>
+              <span class="chip">Ham radio KO6MEQ</span>
+              <span class="chip">Eagle Scout</span>
+              <span class="chip">Available Jan–Dec 2027</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Experience</p>
+            <h2>From the solar car<br />to the lab bench.</h2>
+          </div>
+          <p>
+            Current roles first, then the project-lead work that got the vehicle hardware onto a
+            shared electrical architecture.
+          </p>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <time>May 2026 — Present</time>
+            <div>
+              <h3>Electrical Project Manager</h3>
+              <p class="org">UC Berkeley Solar Vehicle Team, CalSol · Berkeley, CA</p>
+              <ul>
+                <li>Architected and integrated LV / 120V HV systems for CalSol’s 11th generation solar vehicle.</li>
+                <li>Led embedded C firmware, managed 40+ engineers across 9+ projects, and reviewed custom PCB schematics and layouts.</li>
+                <li>Debugged CAN, RS-485, SPI, I2C, and UART with an oscilloscope, signal generator, and load testing.</li>
+                <li>Worked on schematic, layout, and firmware for the HV power distribution, sensors, and lights boards.</li>
+                <li>Pioneered an open-source onboarding curriculum covering EE fundamentals, PCB design, and firmware.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>Aug 2026 — Present</time>
+            <div>
+              <h3>Teaching Assistant, ELENG 64 Circuits & Devices</h3>
+              <p class="org">UC Berkeley EECS · Berkeley, CA</p>
+              <ul>
+                <li>Lead lab sections on circuit analysis, op-amp topologies, and RLC filters for a 500+ student course.</li>
+                <li>Hold office hours on analog design, measurement, and practical debugging.</li>
+                <li>Author and grade exam questions and proctor midterms and finals.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>Jan 2026 — Aug 2026</time>
+            <div>
+              <h3>Battery Module Sense PCB Project Lead</h3>
+              <p class="org">UC Berkeley Solar Vehicle Team, CalSol</p>
+              <ul>
+                <li>Led a mixed-signal, safety-critical battery sense PCB monitoring voltage and temperature of 18+ Li-ion modules.</li>
+                <li>Built a galvanically isolated isoSPI transformer interface with impedance-matched termination for daisy-chained BMS communication.</li>
+                <li>Designed low-pass RC input networks for 12-channel cell voltage sense and a 24-channel I2C thermistor ADC chain.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>Jan 2025 — May 2026</time>
+            <div>
+              <h3>ESP32 Development Board Project Lead</h3>
+              <p class="org">UC Berkeley Solar Vehicle Team, CalSol</p>
+              <ul>
+                <li>Designed, brought up, and flashed a 4-layer ESP32 board deployed across 30+ PCBs for CAN communication, simplifying LV board design by 30%.</li>
+                <li>Implemented an I2C ADC to monitor power draw of each PCB and improve battery efficiency.</li>
+                <li>Engineered a validation testbench for CAN traffic and remote flashing / monitoring through a Raspberry Pi over SSH.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>May 2025 — Aug 2025</time>
+            <div>
+              <h3>Data & Software Engineering Intern, Semiconductor R&D</h3>
+              <p class="org">Vision IV via Berkeley SkyDeck · Yokohama, Japan / remote</p>
+              <ul>
+                <li>Built 3 Python analysis and visualization tools comparing boron-doped diamond devices against Si, GaN, GaAs, SiC, and other dopants.</li>
+                <li>Modeled semiconductor trade-offs such as radiation hardness, bandgap, and breakdown voltage.</li>
+                <li>Cut multi-day cross-team comparisons to minutes by replacing disjoint spreadsheets with one source of truth.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>Jan 2025 — May 2025</time>
+            <div>
+              <h3>Academic Intern, COMPSCI 61A</h3>
+              <p class="org">UC Berkeley EECS · Berkeley, CA</p>
+              <ul>
+                <li>Supported 600+ students in Berkeley’s largest CS course through labs, office hours, and project debugging.</li>
+                <li>Taught Python, SQL, abstraction, data structures, and recursion.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="job">
+            <time>Aug 2024 — Dec 2024</time>
+            <div>
+              <h3>E-Load Project Team Member</h3>
+              <p class="org">UC Berkeley Solar Vehicle Team, CalSol</p>
+              <ul>
+                <li>Designed the schematic of a custom E-Load board for controlled drainage of the 120V Li-ion battery.</li>
+                <li>Implemented current, power, and heat control through PWM, extending battery lifespan by over 15%.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Projects</p>
+            <h2>Boards, buses,<br />and robots.</h2>
+          </div>
+          <p>
+            Selected work across CalSol hardware, robotics, systems, and machine learning.
+          </p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Project filters">
+          <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+          <button class="filter-btn" type="button" data-filter="vehicle">Vehicle / hardware</button>
+          <button class="filter-btn" type="button" data-filter="software">Software / ML</button>
+          <button class="filter-btn" type="button" data-filter="robotics">Robotics</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-tags="robotics software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/extendable.svg"
+                data-photo="assets/projects/extendable.jpg"
+                alt="Placeholder for ExtendAble robotic arm photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">SB Hacks XII · Best Hardware Hack</p>
+              <h3>ExtendAble: voice-controlled robotic arm</h3>
+              <p>
+                Built a 6-DoF arm that takes a spoken command, parses it with a Groq LLM, finds the
+                object with YOLO, and grasps it using a custom partition-based planner and a single camera.
+              </p>
+              <div class="chip-row">
+                <span class="chip">YOLO</span>
+                <span class="chip">FastAPI</span>
+                <span class="chip">React</span>
+                <span class="chip">SO-101</span>
+              </div>
+              <div class="project-links">
+                <a href="https://devpost.com/software/robotic-arm-j4fmbq">Devpost</a>
+                <a href="https://github.com/nathanqiuUCSB/ExtendAble">GitHub</a>
+                <a href="https://www.youtube.com/watch?v=e0lhDRYjyEc">Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/esp32-devboard.svg"
+                data-photo="assets/projects/esp32-devboard.jpg"
+                alt="Placeholder for ESP32 development board photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">CalSol · CAN node</p>
+              <h3>ESP32 development board</h3>
+              <p>
+                4-layer ESP32 board used as the communications brain across 30+ vehicle PCBs. Includes
+                I2C power monitoring and a Raspberry Pi testbench for CAN and remote flashing.
+              </p>
+              <div class="chip-row">
+                <span class="chip">KiCad</span>
+                <span class="chip">ESP-IDF</span>
+                <span class="chip">CAN</span>
+                <span class="chip">I2C</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/battery-sense.svg"
+                data-photo="assets/projects/battery-sense.jpg"
+                alt="Placeholder for battery module sense PCB photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">CalSol · BMS</p>
+              <h3>Battery module sense PCB</h3>
+              <p>
+                Safety-critical mixed-signal board for 18+ Li-ion modules, with isolated isoSPI,
+                12-channel voltage sense, and a 24-channel thermistor ADC chain.
+              </p>
+              <div class="chip-row">
+                <span class="chip">isoSPI</span>
+                <span class="chip">BMS</span>
+                <span class="chip">Analog front-end</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/frameguard.svg"
+                data-photo="assets/projects/frameguard.jpg"
+                alt="Placeholder for FrameGuard PCB photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Personal hardware</p>
+              <h3>FrameGuard bike theft deterrent</h3>
+              <p>
+                Battery-powered 4-layer ESP32 PCB that pairs a cable lock with an IMU-triggered alarm.
+                Embedded C++ firmware reads the IMU over I2C and drives a low-side NMOS buzzer.
+              </p>
+              <div class="chip-row">
+                <span class="chip">ESP32</span>
+                <span class="chip">IMU</span>
+                <span class="chip">C++</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/FrameGuard">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/audio-cnn.svg"
+                data-photo="assets/projects/audio-cnn.jpg"
+                alt="Placeholder for environmental audio classifier screenshot"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Machine learning</p>
+              <h3>Environmental audio CNN classifier</h3>
+              <p>
+                Full-stack classifier with log-mel spectrograms, a 2D CNN on UrbanSound8K, and live
+                WebSocket audio. About 71.9% accuracy, with a React UI for file and microphone input.
+              </p>
+              <div class="chip-row">
+                <span class="chip">PyTorch</span>
+                <span class="chip">FastAPI</span>
+                <span class="chip">React</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/Environmental-Audio-CNN-Classifier">GitHub</a>
+                <a href="https://environmental-audio-cnn-classifier-ce92.onrender.com">Live demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/riscv-cpu.svg"
+                data-photo="assets/projects/riscv-cpu.jpg"
+                alt="Placeholder for RISC-V CPU diagram"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Computer architecture</p>
+              <h3>Two-stage pipelined 32-bit RISC-V CPU</h3>
+              <p>
+                Functional RISC-V CPU in Logisim with ALU, register file, immediate generator, branch
+                comparator, load/store path, and pipeline hazard flushing.
+              </p>
+              <div class="chip-row">
+                <span class="chip">RISC-V</span>
+                <span class="chip">Logisim</span>
+                <span class="chip">Pipelining</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/rdbms.svg"
+                data-photo="assets/projects/rdbms.jpg"
+                alt="Placeholder for database engine screenshot"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Systems</p>
+              <h3>ACID relational database engine</h3>
+              <p>
+                Java RDBMS with B+ tree indexing, external sort/join, a Selinger-style optimizer,
+                multigranularity locking with strict 2PL, and ARIES write-ahead logging.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Java</span>
+                <span class="chip">B+ trees</span>
+                <span class="chip">ARIES</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/vision-iv.svg"
+                data-photo="assets/projects/vision-iv.jpg"
+                alt="Placeholder for Vision IV dashboard screenshot"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Internship</p>
+              <h3>Vision IV semiconductor dashboards</h3>
+              <p>
+                Three Python visualization tools for comparing boron-doped diamond devices against
+                other semiconductors and dopants, used for R&D and product strategy.
+              </p>
+              <div class="chip-row">
+                <span class="chip">Python</span>
+                <span class="chip">Dash</span>
+                <span class="chip">data viz</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/spam-detector.svg"
+                data-photo="assets/projects/spam-detector.jpg"
+                alt="Placeholder for spam detector API screenshot"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Machine learning</p>
+              <h3>Spam detector API with explainability</h3>
+              <p>
+                TF-IDF + logistic regression classifier at about 96.4% test accuracy, served through
+                FastAPI with word-level feature contributions and Docker deployment.
+              </p>
+              <div class="chip-row">
+                <span class="chip">scikit-learn</span>
+                <span class="chip">FastAPI</span>
+                <span class="chip">Docker</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/ML-Spam-Detector-API">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="robotics vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/bluetooth-vehicle.svg"
+                data-photo="assets/projects/bluetooth-vehicle.jpg"
+                alt="Placeholder for Bluetooth controlled vehicle photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">Jacobs Design Showcase</p>
+              <h3>Bluetooth controlled vehicle</h3>
+              <p>
+                CAD, laser-cut, and 3D-printed vehicle with Romeo BLE firmware, dual servos, and a
+                custom 1:4 gear train for higher torque.
+              </p>
+              <div class="chip-row">
+                <span class="chip">SolidWorks</span>
+                <span class="chip">C++</span>
+                <span class="chip">BLE</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/hv-pdb.svg"
+                data-photo="assets/projects/hv-pdb.jpg"
+                alt="Placeholder for high-voltage power distribution board photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">CalSol · HV systems</p>
+              <h3>HV power distribution, sensors, and lights</h3>
+              <p>
+                Schematic, layout, and firmware work on the boards that distribute high-voltage power
+                and run sensing and lighting on the solar car.
+              </p>
+              <div class="chip-row">
+                <span class="chip">HV</span>
+                <span class="chip">KiCad</span>
+                <span class="chip">firmware</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="vehicle">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/onboarding-lab.svg"
+                data-photo="assets/projects/onboarding-lab.jpg"
+                alt="Placeholder for CalSol onboarding lab photo"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">CalSol · teaching</p>
+              <h3>Open-source onboarding hardware lab</h3>
+              <p>
+                Designed a KiCad lab PCB with a 555-timer PWM motor controller so 50+ members could
+                learn efficient EV PCB practice, then held office hours around the curriculum.
+              </p>
+              <div class="chip-row">
+                <span class="chip">KiCad</span>
+                <span class="chip">PWM</span>
+                <span class="chip">555 timer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Skills</p>
+            <h2>The stack I actually<br />use on the car.</h2>
+          </div>
+          <p>Vehicle buses and bring-up tools sit next to the software I use for apps, models, and coursework.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <div class="chip-row">
+              <span class="chip">Embedded C/C++</span>
+              <span class="chip">Python</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Java</span>
+              <span class="chip">SQL</span>
+              <span class="chip">MATLAB</span>
+              <span class="chip">Bash</span>
+              <span class="chip">RISC-V Assembly</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Hardware & buses</h3>
+            <div class="chip-row">
+              <span class="chip">CAN</span>
+              <span class="chip">isoSPI</span>
+              <span class="chip">SPI</span>
+              <span class="chip">I2C</span>
+              <span class="chip">UART</span>
+              <span class="chip">RS-485</span>
+              <span class="chip">ESP32</span>
+              <span class="chip">STM32</span>
+              <span class="chip">PCB bring-up</span>
+              <span class="chip">BMS / HV</span>
+            </div>
+          </article>
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <div class="chip-row">
+              <span class="chip">KiCad</span>
+              <span class="chip">LTspice</span>
+              <span class="chip">Oscilloscope</span>
+              <span class="chip">Logic analyzer</span>
+              <span class="chip">ESP-IDF</span>
+              <span class="chip">React</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">PyTorch</span>
+              <span class="chip">Git</span>
+              <span class="chip">Docker</span>
+              <span class="chip">SolidWorks</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Education & awards</p>
+            <h2>Berkeley EECS,<br />with a long runway.</h2>
+          </div>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card">
+            <h3>UC Berkeley College of Engineering</h3>
+            <p>B.S. Electrical Engineering and Computer Science · Aug 2024 – May 2028</p>
+            <p>
+              Coursework includes Computer Architecture, Digital Design & Integrated Circuits, ASIC
+              Lab, Microelectronic Devices & Circuits, Data Structures, Database Systems, Discrete
+              Math, and Instructional Methods in CS.
+            </p>
+            <p>Also: Harvard CS50x · Northgate High School, 2024 · Berkeley Certificate in Design Innovation</p>
+          </article>
+          <article class="award-card">
+            <h3>Selected honors</h3>
+            <div class="award-list">
+              <div>Best Hardware Hack, SB Hacks XII</div>
+              <div>Eagle Scout, Boy Scouts of America</div>
+              <div>FCC Amateur Radio Technician, KO6MEQ</div>
+              <div>AP Scholar with Distinction</div>
+              <div>Arabic and Spanish Seals of Biliteracy</div>
+              <div>CSF and NHS lifetime member</div>
+              <div>Adult CPR / AED, American Red Cross</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="life">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Beyond the lab</p>
+            <h2>The rest of the week.</h2>
+          </div>
+          <p>
+            I compete in triathlons, lift, hike, camp, play tennis, and read.
+          </p>
+        </div>
+        <div class="life-grid">
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/triathlon.svg" data-photo="assets/life/triathlon.jpg" alt="Placeholder for triathlon photo" />
+            <figcaption>Triathlon</figcaption>
+          </figure>
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/hiking.svg" data-photo="assets/life/hiking.jpg" alt="Placeholder for hiking or camping photo" />
+            <figcaption>Hiking & camping</figcaption>
+          </figure>
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/tennis.svg" data-photo="assets/life/tennis.jpg" alt="Placeholder for tennis photo" />
+            <figcaption>Tennis · varsity, former JV captain</figcaption>
+          </figure>
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/lifting.svg" data-photo="assets/life/lifting.jpg" alt="Placeholder for calisthenics or lifting photo" />
+            <figcaption>Calisthenics & lifting</figcaption>
+          </figure>
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/eagle-scout.svg" data-photo="assets/life/eagle-scout.jpg" alt="Placeholder for Eagle Scout photo" />
+            <figcaption>Eagle Scout project</figcaption>
+          </figure>
+          <figure class="life-card">
+            <img class="is-placeholder" src="assets/placeholders/japan.svg" data-photo="assets/life/japan.jpg" alt="Placeholder for Yokohama internship photo" />
+            <figcaption>Yokohama internship</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="contact">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>Let’s build something that has to work in the real world.</h2>
+            <p>
+              I am looking for internships from January 2027 through December 2027. Email is the
+              fastest way to reach me.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="mailto:ahmedalhakem@berkeley.edu">Email Berkeley</a>
+              <a class="btn btn-ghost" href="assets/resume/Ahmed-Alhakem-Resume-Vehicle-Software.pdf">Vehicle software resume</a>
+            </div>
+          </div>
+          <div class="contact-list">
+            <a href="mailto:ahmedalhakem@berkeley.edu">ahmedalhakem@berkeley.edu</a>
+            <a href="mailto:ahmedalhakem42@gmail.com">ahmedalhakem42@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ahmedalhakem">linkedin.com/in/ahmedalhakem</a>
+            <a href="https://github.com/ahmeda-42">github.com/ahmeda-42</a>
+            <a href="assets/resume/Ahmed-Alhakem-Resume-Full.pdf">Full resume PDF</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Ahmed Alhakem · ahmeda-42.github.io</span>
+      <span>CalSol · UC Berkeley EECS</span>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

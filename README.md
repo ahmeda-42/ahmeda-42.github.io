@@ -1,2 +1,62 @@
-# ahmeda-42.github.io
-Personal Website &amp; Portfolio
+# Ahmed Alhakem · Portfolio
+
+Personal website for [ahmeda-42.github.io](https://ahmeda-42.github.io).
+
+This is a static GitHub Pages site. After you push to `main`, GitHub serves `index.html` at the repo root.
+
+## Local preview
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open [http://localhost:8080](http://localhost:8080).
+
+## Photos already on the site
+
+- `assets/about/headshot.jpg` — portrait
+- `assets/about/excalibur-banner.jpg` — CalSol solar car / LinkedIn banner
+
+## Add your own photos
+
+Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the path below and refresh. Keep the filename exact.
+
+### About
+
+- `assets/about/calsol-officer.jpg`
+
+### Projects
+
+- `assets/projects/extendable.jpg`
+- `assets/projects/esp32-devboard.jpg`
+- `assets/projects/battery-sense.jpg`
+- `assets/projects/frameguard.jpg`
+- `assets/projects/audio-cnn.jpg`
+- `assets/projects/riscv-cpu.jpg`
+- `assets/projects/rdbms.jpg`
+- `assets/projects/vision-iv.jpg`
+- `assets/projects/spam-detector.jpg`
+- `assets/projects/bluetooth-vehicle.jpg`
+- `assets/projects/hv-pdb.jpg`
+- `assets/projects/onboarding-lab.jpg`
+
+### Life
+
+- `assets/life/triathlon.jpg`
+- `assets/life/hiking.jpg`
+- `assets/life/tennis.jpg`
+- `assets/life/lifting.jpg`
+- `assets/life/eagle-scout.jpg`
+- `assets/life/japan.jpg`
+
+Landscape project shots look best around 16:10. Portrait life shots look best around 4:5.
+
+## Publish
+
+```bash
+git add .
+git commit -m "Add portfolio website"
+git push origin main
+```
+
+GitHub Pages for a `username.github.io` repo publishes from the default branch automatically.
