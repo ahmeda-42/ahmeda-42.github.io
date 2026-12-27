@@ -27,11 +27,14 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 
 ### Projects
 
-- `assets/projects/asic-cpu.jpg`
-- `assets/projects/chrono.jpg`
-- `assets/projects/extendable.jpg`
 - `assets/projects/esp32-devboard.jpg`
 - `assets/projects/battery-sense.jpg`
+- `assets/projects/asic-cpu.jpg`
+- `assets/projects/hv-pdb.jpg`
+- `assets/projects/chrono.jpg`
+- `assets/projects/extendable.jpg`
+- `assets/projects/eload.jpg`
+- `assets/projects/onboarding-lab.jpg`
 - `assets/projects/frameguard.jpg`
 - `assets/projects/audio-cnn.jpg`
 - `assets/projects/riscv-cpu.jpg`
@@ -39,9 +42,6 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 - `assets/projects/vision-iv.jpg`
 - `assets/projects/spam-detector.jpg`
 - `assets/projects/bluetooth-vehicle.jpg`
-- `assets/projects/hv-pdb.jpg`
-- `assets/projects/onboarding-lab.jpg`
-- `assets/projects/eload.jpg`
 - `assets/projects/vex-robot.jpg`
 - `assets/projects/tennis-website.jpg`
 - `assets/projects/senior-project.jpg`
