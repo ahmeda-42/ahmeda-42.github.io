@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=hero-links" />
+    <link rel="stylesheet" href="css/styles.css?v=action-collage-2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -102,20 +102,56 @@
             I like work that has to be correct on a board, on silicon, and in someone’s hands.
           </p>
         </div>
-        <div class="about-grid">
-          <div class="portrait-stack">
-            <div class="portrait-main">
-              <img src="assets/about/headshot.jpg" alt="Ahmed Alhakem in a tuxedo" />
-            </div>
-            <div class="portrait-side">
-              <img
-                class="is-placeholder"
-                src="assets/placeholders/lab-bringup.svg"
-                data-photo="assets/about/lab-bringup.jpg"
-                alt="Placeholder for a lab or project photo"
-              />
-            </div>
+        <a class="action-collage-link" href="#projects" aria-label="See project details">
+          <div class="action-collage">
+            <figure class="action-tile action-tile-hero">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/soldering-esp32.jpg?v=2">
+                <source src="assets/action/soldering-esp32.mp4?v=2" type="video/mp4" />
+              </video>
+              <figcaption>Soldering the ESP32 board</figcaption>
+            </figure>
+            <figure class="action-tile action-tile-tall">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/calsol-battery-box.jpg">
+                <source src="assets/action/calsol-battery-box.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Debugging the CalSol battery box</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/drill-press.jpg">
+                <source src="assets/action/drill-press.mp4" type="video/mp4" />
+              </video>
+              <figcaption>On the drill press</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/robotic-arm.jpg">
+                <source src="assets/action/robotic-arm.mp4" type="video/mp4" />
+              </video>
+              <figcaption>ExtendAble robotic arm</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/ble-car.jpg">
+                <source src="assets/action/ble-car.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Bluetooth vehicle in motion</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <video muted loop playsinline autoplay preload="metadata" poster="assets/action/audio-cnn-demo.jpg">
+                <source src="assets/action/audio-cnn-demo.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Audio CNN classifier demo</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <img src="assets/action/eagle-project-build.jpg" alt="Measuring lumber while building Eagle Scout uniform cabinets" />
+              <figcaption>Eagle Scout cabinet build</figcaption>
+            </figure>
+            <figure class="action-tile">
+              <img src="assets/action/eagle-project-cut.jpg" alt="Cutting lumber for the Eagle Scout marching band cabinets" />
+              <figcaption>Cutting lumber for the cabinets</figcaption>
+            </figure>
           </div>
+          <span class="action-collage-cta">See projects</span>
+        </a>
+        <div class="about-grid">
           <div class="about-copy">
             <p>
               On CalSol I am Electrical Project Manager for the solar car: LV/HV integration, custom

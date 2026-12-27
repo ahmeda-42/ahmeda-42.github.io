@@ -324,18 +324,80 @@ a {
   margin: 0;
 }
 
+.action-collage-link {
+  display: block;
+  margin-bottom: 28px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.action-collage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 148px;
+  gap: 10px;
+}
+
+.action-tile {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 18px;
+  background: var(--navy-2);
+}
+
+.action-tile-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.action-tile-tall {
+  grid-row: span 2;
+}
+
+.action-tile img,
+.action-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.action-tile figcaption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(7, 21, 38, 0.72);
+  color: white;
+  border-radius: 12px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.action-collage-cta {
+  display: inline-flex;
+  margin-top: 12px;
+  background: var(--navy);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+
+.action-collage-link:hover .action-collage-cta,
+.action-collage-link:focus-visible .action-collage-cta {
+  background: var(--berkeley);
+}
+
 .about-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr;
   gap: 28px;
 }
 
-.portrait-stack {
-  display: grid;
-  gap: 16px;
-}
-
-.portrait-stack img,
 .media img,
 .life-card img,
 .project-card img {
@@ -344,8 +406,6 @@ a {
   object-fit: cover;
 }
 
-.portrait-main,
-.portrait-side,
 .media,
 .life-card,
 .project-media {
@@ -354,17 +414,8 @@ a {
   background: var(--navy-2);
 }
 
-.portrait-main img,
 .hero-card img {
   object-position: center 18%;
-}
-
-.portrait-main {
-  aspect-ratio: 4 / 5;
-}
-
-.portrait-side {
-  aspect-ratio: 16 / 10;
 }
 
 .about-copy p {
@@ -675,7 +726,6 @@ a {
   }
 
   .hero-inner,
-  .about-grid,
   .job,
   .skills-grid,
   .edu-grid,
@@ -702,11 +752,26 @@ a {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .action-collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+  }
+
+  .action-tile-hero,
+  .action-tile-tall {
+    grid-column: span 1;
+    grid-row: span 2;
+  }
 }
 
 @media (max-width: 620px) {
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .action-collage {
+    grid-auto-rows: 168px;
   }
 }
 

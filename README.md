@@ -14,16 +14,15 @@ Then open [http://localhost:8080](http://localhost:8080).
 
 ## Photos already on the site
 
-- `assets/about/headshot.jpg` — portrait
+- `assets/about/headshot.jpg` — portrait in the hero card
 - `assets/about/excalibur-banner.jpg` — LinkedIn banner
+- `assets/action/` — looping clips and photos used in the About collage
+
+The About collage links to the Projects section. Project cards still use the still photos below.
 
 ## Add your own photos
 
 Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the path below and refresh. Keep the filename exact.
-
-### About
-
-- `assets/about/lab-bringup.jpg`
 
 ### Projects
 
