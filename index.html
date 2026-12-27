@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=laptop-fit-17" />
+    <link rel="stylesheet" href="css/styles.css?v=eagle-workbook" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -99,7 +99,7 @@
           <div class="action-collage">
             <figure class="action-tile action-tile-solder">
               <video muted loop playsinline autoplay preload="metadata" poster="assets/action/soldering-esp32.jpg?v=2">
-                <source src="assets/action/soldering-esp32.mp4?v=2" type="video/mp4" />
+                <source src="assets/action/soldering-esp32.mp4?v=3" type="video/mp4" />
               </video>
               <figcaption>Soldering the ESP32 board</figcaption>
             </figure>
@@ -369,11 +369,9 @@
               <p class="kicker">EECS 151 · SkyWater 130nm</p>
               <h3>Pipelined ASIC CPU</h3>
               <p>
-                Designed the RTL in SystemVerilog for a 3-stage pipelined CPU with I/D caches, static
-                branch prediction, and forwarding. Closed timing at a 14 ns clock (71.43 MHz) on
-                SkyWater 130nm, with a 18,614,544 µm² floorplan, 16.60 mW mean benchmark power, and 151,341
-                mean benchmark cycles. Simulated in Verdi at RTL, post-synthesis, and post-PAR;
-                synthesized in Genus and placed-and-routed in Innovus.
+                Designed a 3-stage pipelined CPU in SystemVerilog with caches, branch prediction, and
+                forwarding, then took it through SkyWater 130nm synthesis and place-and-route. Closed
+                timing at 71.43 MHz.
               </p>
               <div class="chip-row">
                 <span class="chip">SystemVerilog</span>
@@ -422,10 +420,9 @@
               <p class="kicker">App Store · 50+ users</p>
               <h3>Chrono social fitness app</h3>
               <p>
-                Full-stack social fitness app where people post a daily check-in photo. YOLO pose
-                detection and OpenCV keep the person centered, then Chrono builds a timelapse of
-                their progress. Also includes feeds, likes, comments, follows, and 1:1 plus group
-                messaging. Built with React Native, FastAPI, Celery, Supabase, and Cloudflare R2.
+                Social fitness app where people post a daily check-in photo. Pose detection keeps the
+                person centered, then Chrono builds a timelapse of their progress, with feeds, likes,
+                and messaging.
               </p>
               <div class="chip-row">
                 <span class="chip">React Native</span>
@@ -694,6 +691,10 @@
                 <span class="chip">C++</span>
                 <span class="chip">BLE</span>
               </div>
+              <div class="project-links">
+                <a href="https://www.youtube.com/watch?v=qYuGsN-VcBU" target="_blank" rel="noreferrer">Demo</a>
+                <a href="assets/projects/bluetooth-vehicle-writeup.pdf" target="_blank" rel="noreferrer">Writeup</a>
+              </div>
             </div>
           </article>
 
@@ -752,31 +753,6 @@
             <div class="project-media">
               <img
                 class="is-placeholder"
-                src="assets/placeholders/senior-project.svg"
-                data-photo="assets/projects/senior-project.jpg"
-                alt="Placeholder for ASL senior project photo"
-              />
-            </div>
-            <div class="project-body">
-              <p class="kicker">Northgate senior project</p>
-              <h3>ASL research and community teaching</h3>
-              <p>
-                Wrote a 12-page paper on how American Sign Language supports the deaf community,
-                interviewing two experts and citing 10 sources. Also taught ASL basics at libraries
-                and churches and volunteered in elementary ASL classrooms.
-              </p>
-              <div class="chip-row">
-                <span class="chip">ASL</span>
-                <span class="chip">research</span>
-                <span class="chip">teaching</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-tags="other">
-            <div class="project-media">
-              <img
-                class="is-placeholder"
                 src="assets/placeholders/eagle-project.svg"
                 data-photo="assets/projects/eagle-project.jpg"
                 alt="Placeholder for Eagle Scout project photo"
@@ -795,30 +771,10 @@
                 <span class="chip">leadership</span>
                 <span class="chip">fabrication</span>
               </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-tags="other">
-            <div class="project-media">
-              <img
-                class="is-placeholder"
-                src="assets/placeholders/we-service.svg"
-                data-photo="assets/projects/we-service.jpg"
-                alt="Placeholder for AP With WE Service project photo"
-              />
-            </div>
-            <div class="project-body">
-              <p class="kicker">AP With WE Service</p>
-              <h3>Homelessness and recycling service project</h3>
-              <p>
-                Researched homelessness and U.S. recycling, volunteered at a food bank and park
-                cleanup, and presented a booth to 1000+ peers. Earned the AP With WE Service
-                Recognition award.
-              </p>
-              <div class="chip-row">
-                <span class="chip">research</span>
-                <span class="chip">service</span>
-                <span class="chip">presentation</span>
+              <div class="project-links">
+                <a href="assets/projects/eagle-workbook.pdf" target="_blank" rel="noreferrer">Workbook</a>
+                <a href="assets/projects/eagle-drawings-materials.pdf" target="_blank" rel="noreferrer">Drawings</a>
+                <a href="assets/projects/eagle-photos.pdf" target="_blank" rel="noreferrer">Photos</a>
               </div>
             </div>
           </article>
