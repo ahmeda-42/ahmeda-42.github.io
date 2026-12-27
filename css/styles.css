@@ -244,7 +244,7 @@ a {
 
 .hero-card {
   background: rgba(7, 21, 38, 0.55);
-  border: 1px solid rgba(240, 193, 77, 0.28);
+  border: 0;
   border-radius: 28px;
   padding: 18px;
   backdrop-filter: blur(10px);
@@ -310,14 +310,14 @@ a {
 
 .section h2 {
   font-family: Fraunces, Georgia, serif;
-  font-size: clamp(2.1rem, 4vw, 3.4rem);
-  line-height: 1.05;
+  font-size: clamp(1.95rem, 3.5vw, 3.05rem);
+  line-height: 1.08;
   margin: 0;
   font-weight: 560;
 }
 
 .section-head p:not(.kicker) {
-  max-width: 42rem;
+  max-width: none;
   color: var(--muted);
   margin: 0;
 }
