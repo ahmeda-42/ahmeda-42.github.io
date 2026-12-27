@@ -303,24 +303,26 @@ a {
 }
 
 .section-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: end;
+  display: grid;
+  gap: 10px;
   margin-bottom: 36px;
 }
 
 .section h2 {
   font-family: Fraunces, Georgia, serif;
   font-size: clamp(2.1rem, 4vw, 3.4rem);
-  line-height: 1;
-  margin: 10px 0 0;
+  line-height: 1.05;
+  margin: 0;
   font-weight: 560;
 }
 
-.section-head p {
-  max-width: 34rem;
+.section-head p:not(.kicker) {
+  max-width: 42rem;
   color: var(--muted);
+  margin: 0;
+}
+
+.section-head .kicker {
   margin: 0;
 }
 
@@ -366,8 +368,13 @@ a {
   grid-row: 2;
 }
 
-.action-tile-arm {
-  grid-column: 1 / 3;
+.action-tile-audio {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.action-tile-ble {
+  grid-column: 2;
   grid-row: 3;
 }
 
@@ -376,17 +383,12 @@ a {
   grid-row: 3;
 }
 
+.action-tile-arm {
+  grid-column: 1 / 3;
+  grid-row: 4;
+}
+
 .action-tile-group {
-  grid-column: 1;
-  grid-row: 4;
-}
-
-.action-tile-audio {
-  grid-column: 2;
-  grid-row: 4;
-}
-
-.action-tile-ble {
   grid-column: 3;
   grid-row: 4;
 }
@@ -487,7 +489,7 @@ a {
 
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   margin: 24px 0;
 }
@@ -793,9 +795,12 @@ a {
   .edu-grid,
   .life-grid,
   .contact,
-  .stat-row,
   .course-list {
     grid-template-columns: 1fr;
+  }
+
+  .stat-row {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hero-inner {
@@ -803,7 +808,6 @@ a {
     padding-top: 42px;
   }
 
-  .section-head,
   .site-footer {
     flex-direction: column;
     align-items: flex-start;
@@ -853,6 +857,10 @@ a {
 
 @media (max-width: 620px) {
   .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-row {
     grid-template-columns: 1fr;
   }
 
