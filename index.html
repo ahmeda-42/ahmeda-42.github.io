@@ -6,7 +6,7 @@
     <title>Ahmed Alhakem · EECS @ UC Berkeley</title>
     <meta
       name="description"
-      content="Portfolio of Ahmed Alhakem, UC Berkeley EECS student and CalSol Electrical Project Manager. Vehicle software, embedded systems, PCB design, and robotics."
+      content="Portfolio of Ahmed Alhakem, UC Berkeley EECS student. ASIC design, embedded systems, full-stack apps, PCB design, and teaching."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,10 +34,11 @@
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Coursework</a></li>
           <li><a href="#life">Life</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-        <a class="nav-cta" href="assets/resume/Ahmed-Alhakem-Resume-Vehicle-Software.pdf">Resume</a>
+        <a class="nav-cta" href="assets/resume/Ahmed-Alhakem-Resume-Full.pdf">Resume</a>
       </nav>
     </header>
 
@@ -46,7 +47,7 @@
         <div class="hero-media">
           <img
             src="assets/about/excalibur-banner.jpg"
-            alt="CalSol solar car Excalibur parked on a coastal overlook"
+            alt="Solar car parked on a coastal overlook"
           />
         </div>
         <div class="hero-inner">
@@ -54,9 +55,9 @@
             <p class="kicker">UC Berkeley EECS · Class of 2028</p>
             <h1>Ahmed Alhakem</h1>
             <p class="hero-lead">
-              Electrical Project Manager on CalSol, Berkeley’s solar vehicle team. I build vehicle
-              software, embedded firmware, and custom PCBs that have to work on the car, on the
-              bench, and on race day.
+              I design chips, firmware, and full-stack products. Recent work includes a Sky130 ASIC
+              CPU, a social fitness app on the App Store, embedded boards, and teaching circuits at
+              Berkeley.
             </p>
             <div class="hero-actions">
               <a class="btn btn-gold" href="#projects">See selected work</a>
@@ -68,15 +69,15 @@
             <div class="hero-meta">
               <div>
                 <span>Now</span>
-                CalSol Electrical PM
-              </div>
-              <div>
-                <span>Also</span>
                 ELENG 64 TA
               </div>
               <div>
+                <span>Also</span>
+                CalSol Electrical PM
+              </div>
+              <div>
                 <span>Focus</span>
-                Vehicle software
+                Hardware & software
               </div>
               <div>
                 <span>Open</span>
@@ -91,12 +92,12 @@
         <div class="section-head">
           <div>
             <p class="kicker">About</p>
-            <h2>Hardware that talks.<br />Software that drives it.</h2>
+            <h2>From RTL and firmware<br />to shipped products.</h2>
           </div>
           <p>
             I am a UC Berkeley Electrical Engineering and Computer Science student interested in
-            robotics, automotive systems, aerospace, and AI. Most of my recent work lives at the
-            boundary between a schematic, a CAN bus, and the firmware that keeps a vehicle alive.
+            computer architecture, embedded systems, robotics, and AI. I like work that has to be
+            correct on silicon, on a board, and in someone’s hands.
           </p>
         </div>
         <div class="about-grid">
@@ -107,31 +108,32 @@
             <div class="portrait-side">
               <img
                 class="is-placeholder"
-                src="assets/placeholders/calsol-officer.svg"
-                data-photo="assets/about/calsol-officer.jpg"
-                alt="Placeholder for a CalSol officer photo"
+                src="assets/placeholders/lab-bringup.svg"
+                data-photo="assets/about/lab-bringup.jpg"
+                alt="Placeholder for a lab or project photo"
               />
             </div>
           </div>
           <div class="about-copy">
             <p>
-              On CalSol I architect and integrate the low-voltage and 120V high-voltage systems for
-              the team’s 11th generation solar car. That means leading embedded C firmware, reviewing
-              KiCad schematics and layouts, and coordinating 40+ engineers across 9+ projects.
+              In EECS 151 I designed a 3-stage pipelined CPU in SystemVerilog and took it through
+              SkyWater 130nm synthesis and place-and-route. I also built Chrono, a social fitness
+              app with pose-aligned timelapses, messaging, and a FastAPI backend, now on the App
+              Store with 50+ users.
             </p>
             <p>
-              Before that I led the ESP32 development board used across 30+ vehicle PCBs and the
-              battery module sense board that watches voltage and temperature on 18+ Li-ion modules.
-              I also teach circuits as an ELENG 64 TA and previously supported CS 61A.
+              I teach circuits as an ELENG 64 TA, previously supported CS 61A, and interned on
+              semiconductor R&amp;D tools at Vision IV. On CalSol I lead electrical integration for
+              the team’s solar car, including embedded firmware and custom PCBs.
             </p>
             <div class="stat-row">
               <div class="stat">
-                <strong>40+</strong>
-                <span>engineers coordinated on CalSol electrical</span>
+                <strong>71 MHz</strong>
+                <span>Sky130 ASIC CPU after place-and-route</span>
               </div>
               <div class="stat">
-                <strong>30+</strong>
-                <span>PCBs running the ESP32 CAN node I led</span>
+                <strong>50+</strong>
+                <span>users on Chrono, the App Store fitness app</span>
               </div>
               <div class="stat">
                 <strong>500+</strong>
@@ -153,14 +155,26 @@
         <div class="section-head">
           <div>
             <p class="kicker">Experience</p>
-            <h2>From the solar car<br />to the lab bench.</h2>
+            <h2>Teaching, silicon,<br />software, and hardware.</h2>
           </div>
           <p>
-            Current roles first, then the project-lead work that got the vehicle hardware onto a
-            shared electrical architecture.
+            Current roles first: teaching circuits, leading vehicle electrical work, then internship
+            and earlier project-lead experience.
           </p>
         </div>
         <div class="timeline">
+          <article class="job">
+            <time>Aug 2026 — Present</time>
+            <div>
+              <h3>Teaching Assistant, ELENG 64 Circuits & Devices</h3>
+              <p class="org">UC Berkeley EECS · Berkeley, CA</p>
+              <ul>
+                <li>Lead lab sections on circuit analysis, op-amp topologies, and RLC filters for a 500+ student course.</li>
+                <li>Hold office hours on analog design, measurement, and practical debugging.</li>
+                <li>Author and grade exam questions and proctor midterms and finals.</li>
+              </ul>
+            </div>
+          </article>
           <article class="job">
             <time>May 2026 — Present</time>
             <div>
@@ -172,18 +186,6 @@
                 <li>Debugged CAN, RS-485, SPI, I2C, and UART with an oscilloscope, signal generator, and load testing.</li>
                 <li>Worked on schematic, layout, and firmware for the HV power distribution, sensors, and lights boards.</li>
                 <li>Pioneered an open-source onboarding curriculum covering EE fundamentals, PCB design, and firmware.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="job">
-            <time>Aug 2026 — Present</time>
-            <div>
-              <h3>Teaching Assistant, ELENG 64 Circuits & Devices</h3>
-              <p class="org">UC Berkeley EECS · Berkeley, CA</p>
-              <ul>
-                <li>Lead lab sections on circuit analysis, op-amp topologies, and RLC filters for a 500+ student course.</li>
-                <li>Hold office hours on analog design, measurement, and practical debugging.</li>
-                <li>Author and grade exam questions and proctor midterms and finals.</li>
               </ul>
             </div>
           </article>
@@ -252,19 +254,80 @@
         <div class="section-head">
           <div>
             <p class="kicker">Projects</p>
-            <h2>Boards, buses,<br />and robots.</h2>
+            <h2>Chips, apps,<br />boards, and robots.</h2>
           </div>
           <p>
-            Selected work across CalSol hardware, robotics, systems, and machine learning.
+            Selected work across ASIC design, shipped software, embedded hardware, robotics, and
+            machine learning.
           </p>
         </div>
         <div class="filters" role="tablist" aria-label="Project filters">
           <button class="filter-btn is-active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="vehicle">Vehicle / hardware</button>
+          <button class="filter-btn" type="button" data-filter="hardware">Hardware / silicon</button>
           <button class="filter-btn" type="button" data-filter="software">Software / ML</button>
           <button class="filter-btn" type="button" data-filter="robotics">Robotics</button>
         </div>
         <div class="project-grid">
+          <article class="project-card" data-tags="hardware">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/asic-cpu.svg"
+                data-photo="assets/projects/asic-cpu.jpg"
+                alt="Placeholder for Sky130 ASIC CPU floorplan"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">EECS 151 · SkyWater 130nm</p>
+              <h3>Pipelined ASIC CPU</h3>
+              <p>
+                Designed the RTL in SystemVerilog for a 3-stage pipelined CPU with I/D caches, static
+                branch prediction, and forwarding. Closed timing at a 14 ns clock (71.43 MHz) on
+                Sky130, with a 18,614,544 µm² floorplan, 16.60 mW mean benchmark power, and 151,341
+                mean benchmark cycles. Simulated in Verdi at RTL, post-synthesis, and post-PAR;
+                synthesized in Genus and placed-and-routed in Innovus.
+              </p>
+              <div class="chip-row">
+                <span class="chip">SystemVerilog</span>
+                <span class="chip">Sky130</span>
+                <span class="chip">Genus</span>
+                <span class="chip">Innovus</span>
+                <span class="chip">Verdi</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-tags="software">
+            <div class="project-media">
+              <img
+                class="is-placeholder"
+                src="assets/placeholders/chrono.svg"
+                data-photo="assets/projects/chrono.jpg"
+                alt="Placeholder for Chrono fitness app screenshot"
+              />
+            </div>
+            <div class="project-body">
+              <p class="kicker">App Store · 50+ users</p>
+              <h3>Chrono social fitness app</h3>
+              <p>
+                Full-stack social fitness app where people post a daily check-in photo. YOLO pose
+                detection and OpenCV keep the person centered, then Chrono builds a timelapse of
+                their progress. Also includes feeds, likes, comments, follows, and 1:1 plus group
+                messaging. Built with React Native, FastAPI, Celery, Supabase, and Cloudflare R2.
+              </p>
+              <div class="chip-row">
+                <span class="chip">React Native</span>
+                <span class="chip">FastAPI</span>
+                <span class="chip">YOLOv8</span>
+                <span class="chip">OpenCV</span>
+              </div>
+              <div class="project-links">
+                <a href="https://apps.apple.com/us/app/chrono-fitness-tracker/id6761152528">App Store</a>
+                <a href="https://chrono-topaz.vercel.app">Website</a>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card" data-tags="robotics software">
             <div class="project-media">
               <img
@@ -295,7 +358,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="vehicle">
+          <article class="project-card" data-tags="hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -320,7 +383,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="vehicle">
+          <article class="project-card" data-tags="hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -344,7 +407,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="vehicle">
+          <article class="project-card" data-tags="hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -399,7 +462,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="software vehicle">
+          <article class="project-card" data-tags="software hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -461,7 +524,7 @@
               <h3>Vision IV semiconductor dashboards</h3>
               <p>
                 Three Python visualization tools for comparing boron-doped diamond devices against
-                other semiconductors and dopants, used for R&D and product strategy.
+                other semiconductors and dopants, used for R&amp;D and product strategy.
               </p>
               <div class="chip-row">
                 <span class="chip">Python</span>
@@ -498,7 +561,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="robotics vehicle">
+          <article class="project-card" data-tags="robotics hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -522,7 +585,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="vehicle">
+          <article class="project-card" data-tags="hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -546,7 +609,7 @@
             </div>
           </article>
 
-          <article class="project-card" data-tags="vehicle">
+          <article class="project-card" data-tags="hardware">
             <div class="project-media">
               <img
                 class="is-placeholder"
@@ -576,14 +639,15 @@
         <div class="section-head">
           <div>
             <p class="kicker">Skills</p>
-            <h2>The stack I actually<br />use on the car.</h2>
+            <h2>The stack I actually<br />use to ship work.</h2>
           </div>
-          <p>Vehicle buses and bring-up tools sit next to the software I use for apps, models, and coursework.</p>
+          <p>Silicon tools, board bring-up, and the software I use for apps, models, and coursework.</p>
         </div>
         <div class="skills-grid">
           <article class="skill-card">
             <h3>Languages</h3>
             <div class="chip-row">
+              <span class="chip">SystemVerilog</span>
               <span class="chip">Embedded C/C++</span>
               <span class="chip">Python</span>
               <span class="chip">JavaScript</span>
@@ -596,8 +660,10 @@
             </div>
           </article>
           <article class="skill-card">
-            <h3>Hardware & buses</h3>
+            <h3>Hardware & silicon</h3>
             <div class="chip-row">
+              <span class="chip">Sky130</span>
+              <span class="chip">Pipelined CPUs</span>
               <span class="chip">CAN</span>
               <span class="chip">isoSPI</span>
               <span class="chip">SPI</span>
@@ -613,14 +679,18 @@
           <article class="skill-card">
             <h3>Tools</h3>
             <div class="chip-row">
+              <span class="chip">Genus</span>
+              <span class="chip">Innovus</span>
+              <span class="chip">Verdi</span>
               <span class="chip">KiCad</span>
               <span class="chip">LTspice</span>
               <span class="chip">Oscilloscope</span>
-              <span class="chip">Logic analyzer</span>
               <span class="chip">ESP-IDF</span>
+              <span class="chip">React Native</span>
               <span class="chip">React</span>
               <span class="chip">FastAPI</span>
               <span class="chip">PyTorch</span>
+              <span class="chip">YOLO</span>
               <span class="chip">Git</span>
               <span class="chip">Docker</span>
               <span class="chip">SolidWorks</span>
@@ -632,7 +702,7 @@
       <section class="section" id="education">
         <div class="section-head">
           <div>
-            <p class="kicker">Education & awards</p>
+            <p class="kicker">Education & coursework</p>
             <h2>Berkeley EECS,<br />with a long runway.</h2>
           </div>
         </div>
@@ -641,10 +711,20 @@
             <h3>UC Berkeley College of Engineering</h3>
             <p>B.S. Electrical Engineering and Computer Science · Aug 2024 – May 2028</p>
             <p>
-              Coursework includes Computer Architecture, Digital Design & Integrated Circuits, ASIC
-              Lab, Microelectronic Devices & Circuits, Data Structures, Database Systems, Discrete
-              Math, and Instructional Methods in CS.
+              Coursework spans architecture, circuits, power, fabrication, systems, and teaching.
             </p>
+            <ul class="course-list">
+              <li><strong>EECS 151</strong> Digital Design &amp; Integrated Circuits / ASIC Lab</li>
+              <li><strong>CS 61C</strong> Computer Architecture</li>
+              <li><strong>ELENG 105</strong> Microelectronic Devices &amp; Circuits</li>
+              <li><strong>ELENG 64</strong> Circuits &amp; Devices</li>
+              <li><strong>ELENG 108</strong> Electric Power &amp; Renewable Energy</li>
+              <li><strong>ELENG 143</strong> Microfabrication Technology</li>
+              <li><strong>CS 61B</strong> Data Structures</li>
+              <li><strong>CS 186</strong> Database Systems</li>
+              <li><strong>CS 70</strong> Discrete Math &amp; Probability</li>
+              <li><strong>CS 375</strong> Instructional Methods in CS</li>
+            </ul>
             <p>Also: Harvard CS50x · Northgate High School, 2024 · Berkeley Certificate in Design Innovation</p>
           </article>
           <article class="award-card">
@@ -711,7 +791,7 @@
             </p>
             <div class="hero-actions">
               <a class="btn btn-gold" href="mailto:ahmedalhakem@berkeley.edu">Email Berkeley</a>
-              <a class="btn btn-ghost" href="assets/resume/Ahmed-Alhakem-Resume-Vehicle-Software.pdf">Vehicle software resume</a>
+              <a class="btn btn-ghost" href="assets/resume/Ahmed-Alhakem-Resume-Full.pdf">Full resume</a>
             </div>
           </div>
           <div class="contact-list">
@@ -719,7 +799,7 @@
             <a href="mailto:ahmedalhakem42@gmail.com">ahmedalhakem42@gmail.com</a>
             <a href="https://www.linkedin.com/in/ahmedalhakem">linkedin.com/in/ahmedalhakem</a>
             <a href="https://github.com/ahmeda-42">github.com/ahmeda-42</a>
-            <a href="assets/resume/Ahmed-Alhakem-Resume-Full.pdf">Full resume PDF</a>
+            <a href="assets/resume/Ahmed-Alhakem-Resume-Vehicle-Software.pdf">Vehicle software resume</a>
           </div>
         </div>
       </section>
@@ -727,7 +807,7 @@
 
     <footer class="site-footer">
       <span>Ahmed Alhakem · ahmeda-42.github.io</span>
-      <span>CalSol · UC Berkeley EECS</span>
+      <span>UC Berkeley EECS</span>
     </footer>
 
     <script src="js/main.js"></script>

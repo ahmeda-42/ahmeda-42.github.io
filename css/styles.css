@@ -545,6 +545,28 @@ a {
   grid-template-columns: 1.1fr 0.9fr;
 }
 
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-list li {
+  color: #314056;
+  font-size: 0.95rem;
+}
+
+.course-list strong {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}
+
 .award-list {
   display: grid;
   gap: 10px;
@@ -646,7 +668,8 @@ a {
   .edu-grid,
   .life-grid,
   .contact,
-  .stat-row {
+  .stat-row,
+  .course-list {
     grid-template-columns: 1fr;
   }
 

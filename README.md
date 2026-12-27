@@ -15,7 +15,7 @@ Then open [http://localhost:8080](http://localhost:8080).
 ## Photos already on the site
 
 - `assets/about/headshot.jpg` — portrait
-- `assets/about/excalibur-banner.jpg` — CalSol solar car / LinkedIn banner
+- `assets/about/excalibur-banner.jpg` — LinkedIn banner
 
 ## Add your own photos
 
@@ -23,10 +23,12 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 
 ### About
 
-- `assets/about/calsol-officer.jpg`
+- `assets/about/lab-bringup.jpg`
 
 ### Projects
 
+- `assets/projects/asic-cpu.jpg`
+- `assets/projects/chrono.jpg`
 - `assets/projects/extendable.jpg`
 - `assets/projects/esp32-devboard.jpg`
 - `assets/projects/battery-sense.jpg`
