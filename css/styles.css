@@ -588,7 +588,7 @@ a {
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -827,16 +827,12 @@ a {
 
   .action-tile-solder,
   .action-tile-arm,
-  .action-tile-asic,
-  .action-tile-group,
-  .action-tile-eagle {
+  .action-tile-asic {
     grid-column: 1 / 3;
     grid-row: auto;
   }
 
   .action-tile-solder,
-  .action-tile-arm,
-  .action-tile-asic,
   .action-tile-battery {
     grid-row: span 2;
   }
@@ -845,7 +841,9 @@ a {
   .action-tile-cockpit,
   .action-tile-drive,
   .action-tile-audio,
-  .action-tile-ble {
+  .action-tile-ble,
+  .action-tile-group,
+  .action-tile-eagle {
     grid-column: auto;
     grid-row: auto;
   }
