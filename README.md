@@ -56,7 +56,7 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 - `assets/life/eagle-scout.jpg`
 - `assets/life/japan.jpg`
 
-Landscape project shots look best around 16:10. Portrait life shots look best around 4:5.
+Project shots can be landscape, square, or portrait; the cards show the full image. Portrait life shots look best around 4:5.
 
 ## Publish
 

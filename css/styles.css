@@ -463,10 +463,21 @@ a {
 }
 
 .media img,
-.life-card img,
+.life-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .project-card img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: var(--navy-2);
+}
+
+.project-card img.is-placeholder {
   object-fit: cover;
 }
 
@@ -607,7 +618,7 @@ a {
 }
 
 .project-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: 0;
 }
 
