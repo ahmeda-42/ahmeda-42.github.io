@@ -363,6 +363,18 @@ a {
   display: block;
 }
 
+.action-tile-cockpit img {
+  object-position: center 38%;
+}
+
+.action-tile-group img {
+  object-position: center 64%;
+}
+
+.action-tile-asic img {
+  object-position: center 52%;
+}
+
 .action-tile figcaption {
   position: absolute;
   left: 10px;

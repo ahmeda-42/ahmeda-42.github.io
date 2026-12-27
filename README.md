@@ -16,7 +16,7 @@ Then open [http://localhost:8080](http://localhost:8080).
 
 - `assets/about/headshot.jpg` — portrait in the hero card
 - `assets/about/excalibur-banner.jpg` — LinkedIn banner
-- `assets/action/` — looping clips and photos used in the About collage
+- `assets/action/` — looping clips and photos used in the About collage, including CalSol racing, the team photo, and the ASIC floorplan still reused from Projects
 
 The About collage links to the Projects section. Project cards still use the still photos below.
 
