@@ -15,6 +15,7 @@ Then open [http://localhost:8080](http://localhost:8080).
 ## Photos already on the site
 
 - `assets/about/headshot.jpg` — portrait in the hero card
+- `assets/logo.png` — headshot used for the header logo and browser tab icon
 - `assets/about/excalibur-banner.jpg` — LinkedIn banner
 - `assets/action/` — looping clips and photos used in the About collage, including CalSol racing, the team photo, and the ASIC floorplan still reused from Projects
 
@@ -55,7 +56,7 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 - `assets/life/snowboarding.jpg`
 - `assets/life/lifting.jpg`
 
-Project shots can be landscape, square, or portrait; the cards show the full image. Life cards are sized to each photo's aspect ratio.
+Project shots can be landscape, square, or portrait; the cards show the full image. Life cards follow each photo's aspect ratio, with a shorter fixed row height on larger screens.
 
 ## Publish
 
