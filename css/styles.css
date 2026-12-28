@@ -713,23 +713,51 @@ a {
 }
 
 .life-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.life-row {
+  display: flex;
+  gap: 16px;
 }
 
 .life-card {
+  --ratio: 0.75;
   position: relative;
-  aspect-ratio: 4 / 5;
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: var(--ratio);
+}
+
+.life-card img {
+  position: absolute;
+  inset: 0;
+}
+
+.life-card-running {
+  --ratio: 1.1605;
+}
+
+.life-card-camping {
+  --ratio: 1.5;
+}
+
+.life-card-tall {
+  --ratio: 0.5625;
 }
 
 .life-card figcaption {
   position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   background: rgba(7, 21, 38, 0.72);
   color: white;
-  border-radius: 14px;
-  padding: 10px 12px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.92rem;
+  line-height: 1.3;
 }
 
 .contact {
@@ -804,10 +832,17 @@ a {
   .job,
   .skills-grid,
   .edu-grid,
-  .life-grid,
   .contact,
   .course-list {
     grid-template-columns: 1fr;
+  }
+
+  .life-card figcaption {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 8px;
+    font-size: 0.78rem;
   }
 
   .stat-row {
@@ -867,6 +902,19 @@ a {
 @media (max-width: 620px) {
   .project-grid {
     grid-template-columns: 1fr;
+  }
+
+  .life-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .life-row {
+    display: contents;
+  }
+
+  .life-card-wide {
+    grid-column: 1 / -1;
   }
 
   .stat-row {

@@ -47,14 +47,14 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 
 ### Life
 
-- `assets/life/triathlon.jpg`
-- `assets/life/hiking.jpg`
-- `assets/life/tennis.jpg`
-- `assets/life/lifting.jpg`
+- `assets/life/running.jpg`
+- `assets/life/chess.jpg`
 - `assets/life/eagle-scout.jpg`
-- `assets/life/japan.jpg`
+- `assets/life/camping.jpg`
+- `assets/life/skateboarding.jpg`
+- `assets/life/lifting.jpg`
 
-Project shots can be landscape, square, or portrait; the cards show the full image. Portrait life shots look best around 4:5.
+Project shots can be landscape, square, or portrait; the cards show the full image. Life cards are sized to each photo's aspect ratio.
 
 ## Publish
 
