@@ -52,6 +52,7 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 - `assets/life/eagle-scout.jpg`
 - `assets/life/camping.jpg`
 - `assets/life/skateboarding.jpg`
+- `assets/life/snowboarding.jpg`
 - `assets/life/lifting.jpg`
 
 Project shots can be landscape, square, or portrait; the cards show the full image. Life cards are sized to each photo's aspect ratio.
