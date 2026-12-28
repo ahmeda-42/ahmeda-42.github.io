@@ -49,7 +49,7 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 ### Life
 
 - `assets/life/running.jpg`
-- `assets/life/chess.jpg`
+- `assets/life/tennis.jpg`
 - `assets/life/eagle-scout.jpg`
 - `assets/life/camping.jpg`
 - `assets/life/skateboarding.jpg`

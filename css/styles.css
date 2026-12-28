@@ -717,12 +717,12 @@ a {
 }
 
 .life-pair {
-  flex: 0 0 calc((100% - 48px) * var(--sum) / 3.0355 + 16px);
+  flex: 0 0 calc((100% - 48px) * var(--sum) / 2.848 + 16px);
   min-width: 0;
 }
 
 .life-pair-a {
-  --sum: 1.9105;
+  --sum: 1.723;
 }
 
 .life-pair-b {
@@ -751,7 +751,8 @@ a {
   --ratio: 1.5;
 }
 
-.life-card-tall {
+.life-card-tall,
+.life-card-tennis {
   --ratio: 0.5625;
 }
 
@@ -905,7 +906,7 @@ a {
   }
 
   .life-row {
-    height: min(calc((100cqw - 48px) / 3.0355), 310px, calc((100svh - var(--header) - 64px) / 2));
+    height: min(calc((100cqw - 48px) / 2.848), 310px, calc((100svh - var(--header) - 64px) / 2));
     min-height: 200px;
   }
 
@@ -917,8 +918,8 @@ a {
     object-position: center 55%;
   }
 
-  .life-card-chess img {
-    object-position: center 30%;
+  .life-card-tennis img {
+    object-position: center 40%;
   }
 
   .life-card-lifting img {
