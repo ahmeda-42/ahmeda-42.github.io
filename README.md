@@ -42,6 +42,7 @@ Each missing image currently shows a labeled placeholder. Drop a `.jpg` at the p
 - `assets/projects/dungeon-crawler.jpg`
 - `assets/projects/guitar-treble.jpg`
 - `assets/projects/wordnet.jpg`
+- `assets/projects/ahmeds-arcade.jpg`
 - `assets/projects/spam-detector.jpg`
 - `assets/projects/bluetooth-vehicle.jpg`
 - `assets/projects/vex-robot.jpg`
