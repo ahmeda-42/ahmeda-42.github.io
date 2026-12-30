@@ -113,15 +113,6 @@ a {
   color: var(--navy);
 }
 
-.nav-cta {
-  text-decoration: none;
-  background: var(--navy);
-  color: var(--cream);
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 0.92rem;
-}
-
 .menu-toggle {
   display: none;
   border: 1px solid var(--line);
