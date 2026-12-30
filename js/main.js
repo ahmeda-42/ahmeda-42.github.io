@@ -19,16 +19,21 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   });
 });
 
+function applyProjectFilter(filter) {
+  filterButtons.forEach((item) => item.classList.toggle("is-active", item.dataset.filter === filter));
+  projectCards.forEach((card) => {
+    const tags = card.dataset.tags.split(" ");
+    card.classList.toggle("is-hidden", filter !== "all" && !tags.includes(filter));
+  });
+}
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.toggle("is-active", item === button));
-    projectCards.forEach((card) => {
-      const tags = card.dataset.tags.split(" ");
-      card.classList.toggle("is-hidden", filter !== "all" && !tags.includes(filter));
-    });
+    applyProjectFilter(button.dataset.filter);
   });
 });
+
+applyProjectFilter("recent");
 
 document.querySelectorAll("img[data-photo]").forEach((img) => {
   const photo = img.dataset.photo;
