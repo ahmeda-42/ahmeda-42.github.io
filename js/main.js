@@ -148,6 +148,17 @@ function openProjectModal(card) {
     title.id = "project-modal-title";
   }
 
+  const chips = card.querySelector(".chip-row");
+  if (chips) {
+    const modalChips = chips.cloneNode(true);
+    const dates = projectModalContent.querySelector(".project-dates");
+    if (dates) {
+      dates.after(modalChips);
+    } else {
+      title?.after(modalChips);
+    }
+  }
+
   const gallery = projectModalContent.querySelector(".project-gallery");
   if (gallery) {
     const items = [...gallery.querySelectorAll("[data-kind]")];
@@ -179,7 +190,15 @@ function openProjectModal(card) {
       }
     });
 
-    gallery.replaceWith(stage, thumbs);
+    gallery.remove();
+    const media = document.createElement("div");
+    media.className = items.length > 1 ? "project-modal-media" : "project-modal-media is-single";
+    if (items.length > 1) {
+      media.append(thumbs, stage);
+    } else {
+      media.append(stage);
+    }
+    projectModalContent.append(media);
   }
 
   projectModal.hidden = false;
