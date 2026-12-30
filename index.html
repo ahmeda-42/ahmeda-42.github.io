@@ -15,7 +15,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,560;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=life-tennis-2" />
+    <link rel="stylesheet" href="css/styles.css?v=project-modal-2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -331,7 +331,7 @@
             <div class="project-body">
               <p class="kicker">CalSol · CAN node</p>
               <h3>ESP32 Development Board</h3>
-              <p>
+              <p class="project-summary">
                 Designed, brought up, and flashed a 4-layer ESP32 Dev Board deployed across 30+ PCBs
                 for CAN communication, simplifying LV board design by 30%. Includes an I2C ADC for
                 power monitoring and a Raspberry Pi testbench for CAN and remote flashing over SSH.
@@ -342,7 +342,28 @@
                 <span class="chip">CAN</span>
                 <span class="chip">I2C</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">CalSol · CAN node</p>
+              <h3>ESP32 Development Board</h3>
+              <p class="project-dates">Jan 2025 – May 2026 · UC Berkeley Solar Vehicle Team, CalSol</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/esp32-devboard.jpg" data-label="Board photo"></div>
+                <div
+                  data-kind="video"
+                  data-src="assets/action/soldering-esp32.mp4?v=3"
+                  data-poster="assets/action/soldering-esp32.jpg?v=2"
+                  data-thumb="assets/action/soldering-esp32.jpg?v=2"
+                  data-label="Soldering the ESP32 board"
+                ></div>
+              </div>
+              <ul>
+                <li>Designed, brought up, and flashed a 4-layer ESP32 Dev Board deployed across 30+ PCBs for CAN communication, simplifying LV board design by 30%.</li>
+                <li>Implemented an I2C-based ADC to monitor the power draw of each PCB, gathering essential data to improve battery efficiency.</li>
+                <li>Engineered a testbench, supporting CAN communication and remote flashing/monitoring by connecting to a Raspberry Pi via SSH.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware vehicle">
@@ -357,7 +378,7 @@
             <div class="project-body">
               <p class="kicker">CalSol · BMS</p>
               <h3>Battery Module Sense PCB</h3>
-              <p>
+              <p class="project-summary">
                 Co-developed a mixed-signal, safety-critical Battery Sense PCB to monitor voltage and
                 temperature of 18+ Li-ion modules, with isolated isoSPI, 12-channel voltage sense, and
                 a 24-channel I2C thermistor ADC chain.
@@ -367,7 +388,21 @@
                 <span class="chip">BMS</span>
                 <span class="chip">Analog front-end</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">CalSol · BMS</p>
+              <h3>Battery Module Sense PCB</h3>
+              <p class="project-dates">Aug 2024 – Dec 2024 · UC Berkeley Solar Vehicle Team, CalSol</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/battery-sense.jpg" data-label="Battery sense PCB"></div>
+              </div>
+              <ul>
+                <li>Co-developed a mixed-signal, safety-critical, Battery Sense PCB to monitor voltage &amp; temperature of 18+ Li-ion modules.</li>
+                <li>Built galvanically isolated isoSPI transformer interface with impedance-matched termination for daisy-chained BMS communication.</li>
+                <li>Devised low-pass RC input filter networks for 12-channel cell voltage sense and 24-channel I2C-based thermistor ADC chain</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware">
@@ -382,12 +417,10 @@
             <div class="project-body">
               <p class="kicker">EECS 151 · SkyWater 130nm</p>
               <h3>3-Stage Pipelined RISC-V ASIC CPU</h3>
-              <p>
+              <p class="project-summary">
                 Designed the RTL in SystemVerilog for a 3-stage RISC-V ASIC core with data forwarding
                 and static branch prediction on SkyWater 130nm, reaching 71.43 MHz, an 18.6 mm²
-                floorplan, 16.60 mW mean benchmark power, and 151,341 mean benchmark cycles. Built
-                direct-mapped write-back caches and took the design through Genus synthesis, Innovus
-                place-and-route, and Verdi simulation.
+                floorplan, 16.60 mW mean benchmark power, and 151,341 mean benchmark cycles.
               </p>
               <div class="chip-row">
                 <span class="chip">SystemVerilog</span>
@@ -396,12 +429,24 @@
                 <span class="chip">Innovus</span>
                 <span class="chip">Verdi</span>
               </div>
-              <div class="project-links">
-                <a href="assets/projects/asic-cpu-pipeline.jpg" target="_blank" rel="noreferrer">Pipeline</a>
-                <a href="assets/projects/asic-cpu-cache.jpg" target="_blank" rel="noreferrer">Cache</a>
-                <a href="assets/projects/asic-cpu-fsm.jpg" target="_blank" rel="noreferrer">FSM</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">EECS 151 · SkyWater 130nm</p>
+              <h3>3-Stage Pipelined RISC-V ASIC CPU</h3>
+              <p class="project-dates">Aug 2026 – Dec 2026</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/asic-cpu.jpg" data-label="Floorplan"></div>
+                <div data-kind="image" data-src="assets/projects/asic-cpu-pipeline.jpg" data-label="Pipeline"></div>
+                <div data-kind="image" data-src="assets/projects/asic-cpu-cache.jpg" data-label="Cache"></div>
+                <div data-kind="image" data-src="assets/projects/asic-cpu-fsm.jpg" data-label="FSM"></div>
+              </div>
+              <ul>
+                <li>Designed the RTL in SystemVerilog for a 3-stage RISC-V ASIC core with data forwarding and static branch prediction on SkyWater 130nm, achieving a 71.43 MHz clock, 18.6 mm² floorplan, 16.60 mW mean benchmark power, and 151,341 mean benchmark cycles.</li>
+                <li>Built direct-mapped, write-back instruction and data caches using parallel SRAMs, writing each 128-bit memory beat in one cycle.</li>
+                <li>Synthesized in Genus, placed-and-routed in Innovus, and verified RTL, post-synthesis, and post-PAR simulations in Verdi</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware vehicle">
@@ -416,7 +461,7 @@
             <div class="project-body">
               <p class="kicker">CalSol · HV systems</p>
               <h3>Power Distribution Board</h3>
-              <p>
+              <p class="project-summary">
                 Led design of a 150V PDB handling motor/solar precharge, 24V DC-DC conversion, 8S
                 LiFePO4 charging, and LV distribution, with ESP-IDF C firmware for contactor sequencing,
                 E-stop response, and CAN telemetry.
@@ -427,7 +472,22 @@
                 <span class="chip">CAN</span>
                 <span class="chip">HV</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">CalSol · HV systems</p>
+              <h3>Power Distribution Board</h3>
+              <p class="project-dates">Jan 2026 – Aug 2026 · UC Berkeley Solar Vehicle Team, CalSol</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/power-distribution.jpg" data-label="PDB render"></div>
+              </div>
+              <ul>
+                <li>Led design of a 150V PDB handling motor/solar precharge, 24V DC-DC conversion, 8S LiFePO4 charging, and LV distribution.</li>
+                <li>Designed relay-based precharge and MOSFET contactor drivers, with isolated SPI ADC HV sensing, flyback protection, and fusing.</li>
+                <li>Integrated a 150V-24V DC-DC converter with power-path control, NMOS protection, fusing, and current sensing to the LV bus.</li>
+                <li>Developed ESP-IDF C firmware for contactor sequencing, E-stop response, and CAN telemetry of power draw and board status</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -442,7 +502,7 @@
             <div class="project-body">
               <p class="kicker">App Store · 50+ users</p>
               <h3>CHRONO: Social Fitness iOS App</h3>
-              <p>
+              <p class="project-summary">
                 Full-stack social fitness app on the App Store with 50+ users, social feeds, likes,
                 comments, and messaging. A YOLOv8 and OpenCV pipeline centers users in daily photos
                 for beat-synced timelapses, with a React Native frontend and FastAPI backend.
@@ -453,11 +513,25 @@
                 <span class="chip">YOLOv8</span>
                 <span class="chip">OpenCV</span>
               </div>
-              <div class="project-links">
-                <a href="https://apps.apple.com/us/app/chrono-fitness-tracker/id6761152528">App Store</a>
-                <a href="https://chrono-topaz.vercel.app">Website</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">App Store · 50+ users</p>
+              <h3>CHRONO: Social Fitness iOS App</h3>
+              <p class="project-dates">Jan 2026 – Present</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/chrono.jpg" data-label="Chrono"></div>
+              </div>
+              <ul>
+                <li>Launched a full-stack social fitness app on the App Store reaching 50+ users, featuring social feeds, likes, comments, and messaging.</li>
+                <li>Built a YOLOv8 and OpenCV pipeline to center users in daily photos, rendering beat-synced timelapses with MoviePy and Librosa.</li>
+                <li>Developed a React Native frontend and FastAPI backend with Supabase, Cloudflare R2, Oracle, and Celery/Redis workers</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://apps.apple.com/us/app/chrono-fitness-tracker/id6761152528" target="_blank" rel="noreferrer">App Store</a>
+                <a href="https://chrono-topaz.vercel.app" target="_blank" rel="noreferrer">Website</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="robotics software">
@@ -472,7 +546,7 @@
             <div class="project-body">
               <p class="kicker">SB Hacks XII · Best Hardware Hack</p>
               <h3>ExtendAble - AI Robotic Arm</h3>
-              <p>
+              <p class="project-summary">
                 Voice-controlled 6-DoF robotic arm using YOLO, a Groq LLM, and feedback-based control
                 to locate, align, and grasp objects from natural language, with a custom partition-based
                 planner and a single camera.
@@ -483,12 +557,39 @@
                 <span class="chip">React</span>
                 <span class="chip">SO-101</span>
               </div>
-              <div class="project-links">
-                <a href="https://devpost.com/software/robotic-arm-j4fmbq">Devpost</a>
-                <a href="https://github.com/nathanqiuUCSB/ExtendAble">GitHub</a>
-                <a href="https://www.youtube.com/watch?v=e0lhDRYjyEc">Demo</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">SB Hacks XII · Best Hardware Hack</p>
+              <h3>ExtendAble - AI Robotic Arm</h3>
+              <p class="project-dates">Jan 2026</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/extendable.jpg" data-label="Robotic arm"></div>
+                <div
+                  data-kind="video"
+                  data-src="assets/action/robotic-arm.mp4?v=2"
+                  data-poster="assets/action/robotic-arm.jpg?v=2"
+                  data-thumb="assets/action/robotic-arm.jpg?v=2"
+                  data-label="Arm in motion"
+                ></div>
+                <div
+                  data-kind="youtube"
+                  data-src="https://www.youtube.com/watch?v=e0lhDRYjyEc"
+                  data-thumb="https://img.youtube.com/vi/e0lhDRYjyEc/hqdefault.jpg"
+                  data-label="Demo video"
+                ></div>
+              </div>
+              <ul>
+                <li>Engineered a voice-controlled 6-DoF robotic arm using computer vision (YOLO), LLMs (Groq), and feedback-based control to locate, align, and grasp objects from natural language commands, winning the "Best Hardware Hack" award at SB HACKS XII.</li>
+                <li>Invented a custom partition-based motion planning system enabling precise object manipulation with only a single camera.</li>
+                <li>Delivered a full-stack including a FastAPI backend, React frontend, and speech-to-text interface for live robot operation. Check out the video on our Devpost!</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://devpost.com/software/robotic-arm-j4fmbq" target="_blank" rel="noreferrer">Devpost</a>
+                <a href="https://github.com/nathanqiuUCSB/ExtendAble" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://www.youtube.com/watch?v=e0lhDRYjyEc" target="_blank" rel="noreferrer">Demo</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware vehicle software">
@@ -503,12 +604,10 @@
             <div class="project-body">
               <p class="kicker">CalSol · Dec 2024 – Aug 2026</p>
               <h3>CalSol Open-Sourced Electrical Onboarding Hardware &amp; Firmware Labs</h3>
-              <p>
+              <p class="project-summary">
                 Authored hardware and firmware labs that onboarded 50+ new and returning members to
                 PCB design and embedded C, and held office hours to support them. Created the BOM,
-                KiCad schematic, and layout for a potentiometer-controlled 555-timer PWM motor driver
-                that members build from circuit theory through soldering and bring-up. Developed an
-                ESP32-S3 C firmware lab covering CAN and synchronous/asynchronous protocols.
+                KiCad schematic, and layout for a potentiometer-controlled 555-timer PWM motor driver.
               </p>
               <div class="chip-row">
                 <span class="chip">KiCad</span>
@@ -516,11 +615,25 @@
                 <span class="chip">CAN</span>
                 <span class="chip">firmware</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">CalSol · Dec 2024 – Aug 2026</p>
+              <h3>CalSol Open-Sourced Electrical Onboarding Hardware &amp; Firmware Labs</h3>
+              <p class="project-dates">Dec 2024 – Aug 2026 · UC Berkeley Solar Vehicle Team, CalSol</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/onboarding-lab.jpg" data-label="Onboarding lab"></div>
+              </div>
+              <ul>
+                <li>Authored hands-on hardware and firmware labs onboarding 50+ new and returning members to PCB design and embedded C, and held office hours to support them.</li>
+                <li>Created the BOM, KiCad schematic, and layout for a potentiometer-controlled, 555-timer PWM motor driver that members build, from circuit theory through soldering and bring-up.</li>
+                <li>Developed an ESP32-S3 firmware lab in C covering CAN and synchronous/asynchronous protocols, ending in a final project with design doc, code review, and hardware testing</li>
+              </ul>
               <div class="project-links">
                 <a href="https://github.com/CalSol/CalSol-Electrical-Onboarding" target="_blank" rel="noreferrer">Hardware lab</a>
                 <a href="https://github.com/CalSol/Fa26-CalSol-Firmware-Training" target="_blank" rel="noreferrer">Firmware lab</a>
               </div>
-            </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware vehicle">
@@ -535,7 +648,7 @@
             <div class="project-body">
               <p class="kicker">Personal hardware</p>
               <h3>FrameGuard PCB - Bike Theft Deterrent</h3>
-              <p>
+              <p class="project-summary">
                 Designed a battery-powered, 4-layer ESP32 bike theft deterrent PCB that pairs a cable
                 lock with an IMU-triggered alarm. Embedded C++ firmware reads the IMU over I2C and
                 drives a low-side NMOS for the buzzer.
@@ -545,10 +658,23 @@
                 <span class="chip">IMU</span>
                 <span class="chip">C++</span>
               </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmeda-42/FrameGuard">GitHub</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Personal hardware</p>
+              <h3>FrameGuard PCB - Bike Theft Deterrent</h3>
+              <p class="project-dates">Jun 2026 – Aug 2026</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/frameguard.jpg" data-label="FrameGuard PCB"></div>
+              </div>
+              <ul>
+                <li>Designed a battery-powered, 4-layer ESP32-based bike theft deterrent PCB, integrating a cable lock with an IMU-triggered alarm.</li>
+                <li>Implemented embedded C++ firmware for motion detection using an IMU over I2C, driving a low-side NMOS for the buzzer.</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/FrameGuard" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -563,7 +689,7 @@
             <div class="project-body">
               <p class="kicker">Machine learning</p>
               <h3>Environmental Audio CNN Classifier</h3>
-              <p>
+              <p class="project-summary">
                 Full-stack environmental audio classifier using PyTorch, FastAPI, and React, achieving
                 about 71.9% accuracy on UrbanSound8K. Uses log-mel spectrograms, a 2D CNN, and live
                 WebSocket audio, with Docker deployment on Render.
@@ -573,11 +699,35 @@
                 <span class="chip">FastAPI</span>
                 <span class="chip">React</span>
               </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmeda-42/Environmental-Audio-CNN-Classifier">GitHub</a>
-                <a href="https://environmental-audio-cnn-classifier-ce92.onrender.com">Live demo</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Machine learning</p>
+              <h3>Environmental Audio CNN Classifier</h3>
+              <p class="project-dates">Dec 2025 – Feb 2026</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/audio-cnn.jpg" data-label="Classifier UI"></div>
+                <div
+                  data-kind="video"
+                  data-src="assets/action/audio-cnn-demo.mp4?v=2"
+                  data-poster="assets/action/audio-cnn-demo.jpg?v=2"
+                  data-thumb="assets/action/audio-cnn-demo.jpg?v=2"
+                  data-label="Live demo clip"
+                ></div>
+              </div>
+              <ul>
+                <li>Created a full-stack ML environmental audio classification system using PyTorch, FastAPI, and React, achieving ~71.9% accuracy on UrbanSound8K.</li>
+                <li>Developed log-mel spectrogram feature extraction through signal processing (Fourier Transforms), training a 2D CNN model, and deploying real-time WebSocket audio streaming for live spectrogram visualizations and predictions.</li>
+                <li>Increased model accuracy by more than 20% via class-balanced loss, SpecAugment, early stopping, learning rate scheduling, and overlapping-window inference.</li>
+                <li>Built React frontend for file upload, live microphone input, spectrogram visualization, and displaying top predicted classes with confidence scores.</li>
+                <li>Containerized backend and frontend with Docker; deployed full stack on Render for live demo.</li>
+                <li>Wrote pytest suite covering API endpoints, model inference, and preprocessing pipeline.</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/Environmental-Audio-CNN-Classifier" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://environmental-audio-cnn-classifier-ce92.onrender.com" target="_blank" rel="noreferrer">Live demo</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software hardware">
@@ -592,7 +742,7 @@
             <div class="project-body">
               <p class="kicker">Computer architecture</p>
               <h3>Two-Stage Pipelined 32-bit RISC-V ISA CPU</h3>
-              <p>
+              <p class="project-summary">
                 Functional two-stage pipelined 32-bit RISC-V CPU in Logisim, with an ALU, register file,
                 immediate generator, branch comparator, and load/store memory handling.
               </p>
@@ -601,7 +751,21 @@
                 <span class="chip">Logisim</span>
                 <span class="chip">Pipelining</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Computer architecture</p>
+              <h3>Two-Stage Pipelined 32-bit RISC-V ISA CPU</h3>
+              <p class="project-dates">Aug 2025 – Dec 2025 · UC Berkeley College of Engineering</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/riscv-cpu.jpg" data-label="Logisim CPU"></div>
+              </div>
+              <ul>
+                <li>Architected and implemented a functional two-stage pipelined 32-bit RISC-V CPU using Logisim that supports the RISC-V ISA.</li>
+                <li>Built datapath components including ALU, register file, immediate generator, branch comparator, and load/store memory handling.</li>
+                <li>Incorporated control logic for arithmetic, branching, jumps, loads/stores, and pipelined execution with hazard flushing.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -616,7 +780,7 @@
             <div class="project-body">
               <p class="kicker">Systems</p>
               <h3>ACID Compliant Relational Database Management System</h3>
-              <p>
+              <p class="project-summary">
                 Java relational database engine with B+ tree indexing, external sort/join, a
                 Selinger-style query optimizer, multigranularity locking with strict 2PL, and ARIES
                 write-ahead logging.
@@ -626,7 +790,22 @@
                 <span class="chip">B+ trees</span>
                 <span class="chip">ARIES</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Systems</p>
+              <h3>ACID Compliant Relational Database Management System</h3>
+              <p class="project-dates">Jan 2026 – May 2026 · UC Berkeley College of Engineering</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/rdbms.jpg" data-label="RookieDB CLI"></div>
+              </div>
+              <ul>
+                <li>Created a full relational database engine in JAVA, integrating B+ tree indexing with bulk loading and external sort/join algorithms.</li>
+                <li>Devised a Selinger-style query optimizer with dynamic programming, selection predicate pushdown, and index scan selection.</li>
+                <li>Established a multigranularity lock manager supporting queuing, promotion, escalation, and strict 2PL for serializability.</li>
+                <li>Built ARIES write-ahead logging with fuzzy checkpointing and full crash recovery including CLR generation for transaction rollback.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -641,7 +820,7 @@
             <div class="project-body">
               <p class="kicker">Internship</p>
               <h3>VISION IV - Semiconductor Competitive Analysis Dashboards</h3>
-              <p>
+              <p class="project-summary">
                 Developed 3 Python visualization tools comparing Vision IV’s boron doped diamond
                 semiconductors against Si, GaN, GaAs, SiC, and other dopants, cutting multi-day
                 comparisons to minutes.
@@ -651,7 +830,22 @@
                 <span class="chip">Dash</span>
                 <span class="chip">data viz</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Internship</p>
+              <h3>VISION IV - Semiconductor Competitive Analysis Dashboards</h3>
+              <p class="project-dates">May 2025 – Aug 2025 · Berkeley SkyDeck</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/vision-iv.jpg" data-label="Dashboard"></div>
+              </div>
+              <ul>
+                <li>Developed 3 data visualization tools utilizing Python to highlight strengths of Vision IV’s boron doped diamond semiconductors.</li>
+                <li>Improved R&amp;D decision-making and product strategy by comparing semiconductor materials (Si, GaN, GaAs, SiC) and dopants.</li>
+                <li>Integrated data on device metrics to model semiconductor trade-offs (e.g., radiation hardness, bandgap, breakdown voltage).</li>
+                <li>Cut comparisons from multi-day work to minutes, providing a single source of truth that previously lived in disjoint spreadsheets.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -666,7 +860,7 @@
             <div class="project-body">
               <p class="kicker">Coursework · Java</p>
               <h3>Dungeon Crawler Game</h3>
-              <p>
+              <p class="project-summary">
                 Built a 2D tile-based dungeon crawler in Java with seeded procedural generation of
                 non-overlapping rooms connected by hallways, wandering enemies, coins, lives,
                 power-ups, a live HUD, and save/load.
@@ -676,7 +870,20 @@
                 <span class="chip">procedural gen</span>
                 <span class="chip">game</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Coursework · Java</p>
+              <h3>Dungeon Crawler Game</h3>
+              <p class="project-dates">Aug 2025 – Dec 2025</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/dungeon-crawler.jpg" data-label="Dungeon map"></div>
+              </div>
+              <ul>
+                <li>Built a 2D tile-based dungeon crawler game in Java with seeded procedural generation of non-overlapping rooms connected by hallways.</li>
+                <li>Implemented wandering enemies, coin-collection objectives, lives and power-ups (heal, strength, freeze), with a live HUD and save/load.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware">
@@ -691,7 +898,7 @@
             <div class="project-body">
               <p class="kicker">Coursework · analog</p>
               <h3>Guitar Treble Boost Circuit</h3>
-              <p>
+              <p class="project-summary">
                 Designed a single-op-amp active filter cascade with tunable gain to boost treble and
                 overdrive a guitar amplifier. Simulated in SPICE and breadboarded it, verifying
                 frequency response on a network analyzer and demoing on a real guitar.
@@ -701,10 +908,29 @@
                 <span class="chip">op-amp</span>
                 <span class="chip">analog</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">Coursework · analog</p>
+              <h3>Guitar Treble Boost Circuit</h3>
+              <p class="project-dates">Aug 2025 – Dec 2025</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/guitar-treble.jpg" data-label="Breadboard and plots"></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/guitar-treble-writeup.pdf"
+                  data-thumb="assets/projects/thumbs/guitar-treble-writeup.jpg"
+                  data-label="Writeup"
+                ></div>
+              </div>
+              <ul>
+                <li>Designed a single-op-amp active filter cascade with tunable gain to boost treble and overdrive a guitar amplifier.</li>
+                <li>Simulated in SPICE and breadboarded it, verifying frequency response on a oscilloscope and network analyzer and demoing on a real guitar.</li>
+              </ul>
               <div class="project-links">
                 <a href="assets/projects/guitar-treble-writeup.pdf" target="_blank" rel="noreferrer">Writeup</a>
               </div>
-            </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -719,7 +945,7 @@
             <div class="project-body">
               <p class="kicker">Coursework · CS</p>
               <h3>WordNet Hyponym Search Engine</h3>
-              <p>
+              <p class="project-summary">
                 Designed a directed graph over an 82K-synset WordNet dataset to find shared hyponyms
                 across multiple words, ranked by historical usage from Google Ngram data.
               </p>
@@ -728,7 +954,19 @@
                 <span class="chip">WordNet</span>
                 <span class="chip">Ngrams</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Coursework · CS</p>
+              <h3>WordNet Hyponym Search Engine</h3>
+              <p class="project-dates">Aug 2025 – Dec 2025</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/wordnet.jpg" data-label="Hyponym search"></div>
+              </div>
+              <ul>
+                <li>Designed a directed graph over an 82K-synset WordNet dataset to find shared hyponyms across multiple words, ranked results by historical usage from Google Ngram data</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -743,7 +981,7 @@
             <div class="project-body">
               <p class="kicker">Personal · Java · 2023</p>
               <h3>Ahmed's Arcade</h3>
-              <p>
+              <p class="project-summary">
                 First personal CS project: a collection of terminal-based Java games, including
                 Hangman, a math quiz, Rock Paper Scissors, and a custom Minecraft 2.0. Built to
                 practice Java, game logic, and object-oriented design.
@@ -753,10 +991,25 @@
                 <span class="chip">OOP</span>
                 <span class="chip">terminal</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">Personal · Java · 2023</p>
+              <h3>Ahmed's Arcade</h3>
+              <p class="project-dates">Jan 2023 – May 2023</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/ahmeds-arcade.jpg" data-label="Arcade logo"></div>
+              </div>
+              <ul>
+                <li>My first personal CS project — a collection of terminal-based games built entirely in Java.</li>
+                <li>Includes games like Hangman, a math quiz, Rock Paper Scissors, and my own version of Minecraft ("Minecraft 2.0").</li>
+                <li>This project was an early learning experience that helped me practice Java programming, game logic, and object-oriented design.</li>
+                <li>While simple, I put a lot of time and effort into it and I’m proud of how much I learned.</li>
+              </ul>
               <div class="project-links">
                 <a href="https://github.com/ahmeda-42/Arcade" target="_blank" rel="noreferrer">GitHub</a>
               </div>
-            </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -771,7 +1024,7 @@
             <div class="project-body">
               <p class="kicker">Machine learning</p>
               <h3>Spam detector API with explainability</h3>
-              <p>
+              <p class="project-summary">
                 TF-IDF + logistic regression classifier at about 96.4% test accuracy, served through
                 FastAPI with word-level feature contributions and Docker deployment.
               </p>
@@ -780,10 +1033,27 @@
                 <span class="chip">FastAPI</span>
                 <span class="chip">Docker</span>
               </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmeda-42/ML-Spam-Detector-API">GitHub</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Machine learning</p>
+              <h3>Spam detector API with explainability</h3>
+              <p class="project-dates">Dec 2025 – Feb 2026</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/spam-detector.jpg" data-label="CLI predictions"></div>
+              </div>
+              <ul>
+                <li>Trained and built a machine learning system to classify SMS spam using TF-IDF and Logistic Regression (scikit-learn), achieving ~96.4% test accuracy on the UCI SMS Spam dataset.</li>
+                <li>Deployed the model as a FastAPI service exposing real-time predictions with structured JSON responses via REST API.</li>
+                <li>Implemented model interpretability by computing word-level feature contributions explaining each prediction.</li>
+                <li>Developed CLI utilities to interact with the API and display human-readable predictions and explanations.</li>
+                <li>Added automated tests covering model loading, prediction logic, and API endpoints using Pytest.</li>
+                <li>Containerized the service with Docker for reproducible, one-command deployment.</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/ML-Spam-Detector-API" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="hardware software">
@@ -798,24 +1068,59 @@
             <div class="project-body">
               <p class="kicker">Jacobs Design Showcase</p>
               <h3>HydraTrack</h3>
-              <p>
-                Built a 3D-printed water-bottle attachment with a built-in scale and an LED drink
-                reminder, plus a React Native app for tracking daily intake. Took the design from CAD
-                and user research through a working prototype.
+              <p class="project-summary">
+                Designed and prototyped HydraTrack, a water-bottle attachment and mobile app for UC
+                Berkeley’s Jacobs Fall 2025 Design Showcase. Built a portable PLA housing with an LED
+                drink reminder and a React Native app for logging intake.
               </p>
               <div class="chip-row">
                 <span class="chip">CAD</span>
                 <span class="chip">3D print</span>
-                <span class="chip">load cell</span>
                 <span class="chip">React Native</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">Jacobs Design Showcase</p>
+              <h3>HydraTrack</h3>
+              <p class="project-dates">Aug 2025 – Dec 2025</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/hydratrack.jpg" data-label="Design collage"></div>
+                <div
+                  data-kind="video"
+                  data-src="assets/action/drill-press.mp4"
+                  data-poster="assets/action/drill-press.jpg"
+                  data-thumb="assets/action/drill-press.jpg"
+                  data-label="Prototype drilling"
+                ></div>
+                <div
+                  data-kind="youtube"
+                  data-src="https://www.youtube.com/watch?v=BtGH8zxSN6M"
+                  data-thumb="https://img.youtube.com/vi/BtGH8zxSN6M/hqdefault.jpg"
+                  data-label="Demo video"
+                ></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/hydratrack-poster.pdf"
+                  data-thumb="assets/projects/thumbs/hydratrack-poster.jpg"
+                  data-label="Poster"
+                ></div>
+              </div>
+              <ul>
+                <li>Designed and prototyped HydraTrack, a water-bottle attachment and mobile app for UC Berkeley’s Jacobs Fall 2025 Design Showcase.</li>
+                <li>The goal was a lightweight add-on for a bottle someone already owns, with drink reminders that stay easy to notice during the day.</li>
+                <li>I modeled the cylindrical enclosure in SolidWorks, iterated wall thickness, internal volume, and LED placement, and 3D printed PLA prototypes that were fit-tested on disposable bottles, cans, and tumblers.</li>
+                <li>The working prototype is a portable PLA housing with a battery-powered LED reminder that sits at the base of the bottle and lights up on a set interval.</li>
+                <li>Alongside the hardware, I built the HydraTrack app in JavaScript and React Native so users can log intake in mL or oz, set a daily goal, review history, and schedule hydration reminders.</li>
+                <li>User interviews and prototype testing shaped the design toward a non-intrusive LED cue and a universal fit, rather than a new bottle someone has to buy.</li>
+              </ul>
               <div class="project-links">
                 <a href="https://www.youtube.com/watch?v=BtGH8zxSN6M" target="_blank" rel="noreferrer">Demo</a>
                 <a href="https://sites.google.com/berkeley.edu/hydratrack/home" target="_blank" rel="noreferrer">Website</a>
                 <a href="https://github.com/ahmeda-42/HydraTrack-App" target="_blank" rel="noreferrer">GitHub</a>
                 <a href="assets/projects/hydratrack-poster.pdf" target="_blank" rel="noreferrer">Poster</a>
               </div>
-            </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="robotics hardware">
@@ -830,7 +1135,7 @@
             <div class="project-body">
               <p class="kicker">Jacobs Design Showcase</p>
               <h3>Bluetooth controlled vehicle</h3>
-              <p>
+              <p class="project-summary">
                 CAD, laser-cut, and 3D-printed vehicle with Romeo BLE firmware, dual servos, and a
                 custom 1:4 gear train for higher torque.
               </p>
@@ -839,11 +1144,44 @@
                 <span class="chip">C++</span>
                 <span class="chip">BLE</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">Jacobs Design Showcase</p>
+              <h3>Bluetooth controlled vehicle</h3>
+              <p class="project-dates">Jan 2025 – May 2025 · UC Berkeley’s Jacobs Spring 2025 Design Showcase</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/bluetooth-vehicle.jpg" data-label="Vehicle"></div>
+                <div
+                  data-kind="video"
+                  data-src="assets/action/ble-car.mp4"
+                  data-poster="assets/action/ble-car.jpg"
+                  data-thumb="assets/action/ble-car.jpg"
+                  data-label="Vehicle in motion"
+                ></div>
+                <div
+                  data-kind="youtube"
+                  data-src="https://www.youtube.com/watch?v=qYuGsN-VcBU"
+                  data-thumb="https://img.youtube.com/vi/qYuGsN-VcBU/hqdefault.jpg"
+                  data-label="Demo video"
+                ></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/bluetooth-vehicle-writeup.pdf"
+                  data-thumb="assets/projects/thumbs/bluetooth-vehicle-writeup.jpg"
+                  data-label="Writeup"
+                ></div>
+              </div>
+              <ul>
+                <li>Utilized SOLIDWORKS to CAD, laser cut, and 3D print different parts in order to engineer a Bluetooth Controlled Vehicle for UC Berkeley's Jacobs Spring 2025 Design Showcase.</li>
+                <li>Soldered and wrote firmware in C++ for a Romeo BLE Microcontroller, powered by 18 volts, to two servo motors.</li>
+                <li>These motors turn gears that are part of a 1:4 gear ratio I designed and laser cut in order to increase the torque output of the vehicle.</li>
+              </ul>
               <div class="project-links">
                 <a href="https://www.youtube.com/watch?v=qYuGsN-VcBU" target="_blank" rel="noreferrer">Demo</a>
                 <a href="assets/projects/bluetooth-vehicle-writeup.pdf" target="_blank" rel="noreferrer">Writeup</a>
               </div>
-            </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="robotics hardware">
@@ -858,7 +1196,7 @@
             <div class="project-body">
               <p class="kicker">VEX Robotics · 4th of 32</p>
               <h3>VEX Robotics Competition robot</h3>
-              <p>
+              <p class="project-summary">
                 Worked for 7+ months with a team of 8 students on a VEX Robotics Competition robot.
                 Wrote C++ code, wired electronics, cut and welded sheet metal, and reached the
                 semifinals, earning 4th place out of 32 schools.
@@ -868,7 +1206,21 @@
                 <span class="chip">wiring</span>
                 <span class="chip">fabrication</span>
               </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">VEX Robotics · 4th of 32</p>
+              <h3>VEX Robotics Competition robot</h3>
+              <p class="project-dates">Jun 2021 – Jan 2022 · Robotics Competition Team 674A</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/vex-robot.jpg" data-label="VEX robot"></div>
+              </div>
+              <ul>
+                <li>Worked for 7+ months with a team of 8 students to create a robot for our VEX Robotics Competition.</li>
+                <li>Wrote code in C++, wired electronics, cut/welded sheets of metal, and screwed materials together.</li>
+                <li>Made it to the semifinals, earning 4th place out of 32 schools.</li>
+              </ul>
+            </template>
           </article>
 
           <article class="project-card" data-tags="software">
@@ -883,7 +1235,7 @@
             <div class="project-body">
               <p class="kicker">Northgate athletics</p>
               <h3>Boys Tennis Team 2023 website</h3>
-              <p>
+              <p class="project-summary">
                 Coded and designed the Boys Tennis Team 2023 season site in HTML, CSS, and JavaScript
                 for 40+ teammates and families, and kept the schedule and upcoming games up to date.
               </p>
@@ -892,10 +1244,24 @@
                 <span class="chip">CSS</span>
                 <span class="chip">JavaScript</span>
               </div>
-              <div class="project-links">
-                <a href="https://github.com/ahmeda-42/Northgate-High-School-Boys-Tennis-Team-2023-Season-Website">GitHub</a>
-              </div>
+              <p class="project-open">View details</p>
             </div>
+            <template class="project-detail">
+              <p class="kicker">Northgate athletics</p>
+              <h3>Boys Tennis Team 2023 website</h3>
+              <p class="project-dates">Jan 2023 – May 2023 · Northgate High School Athletics</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/tennis-website.jpg" data-label="Team website"></div>
+              </div>
+              <ul>
+                <li>Coded and designed websites for Northgate High School's Boy's Tennis Team 2023 Season using HTML, CSS, and JavaScript.</li>
+                <li>It was sent to all teammates to help them keep track of the schedule and upcoming games.</li>
+                <li>I consistently made sure that the website is up to date after each event.</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/ahmeda-42/Northgate-High-School-Boys-Tennis-Team-2023-Season-Website" target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </template>
           </article>
 
           <article class="project-card" data-tags="other">
@@ -910,7 +1276,7 @@
             <div class="project-body">
               <p class="kicker">Eagle Scout service project</p>
               <h3>Marching band uniform cabinets</h3>
-              <p>
+              <p class="project-summary">
                 Spent 100+ hours designing, planning, and leading volunteers to build 2 uniform
                 cabinets for Northgate’s Marching Band and Auxiliary, including SketchUp models,
                 budget, BOM, and on-site safety.
@@ -920,12 +1286,44 @@
                 <span class="chip">leadership</span>
                 <span class="chip">fabrication</span>
               </div>
+              <p class="project-open">View details</p>
+            </div>
+            <template class="project-detail">
+              <p class="kicker">Eagle Scout service project</p>
+              <h3>Marching band uniform cabinets</h3>
+              <p class="project-dates">Nov 2021 – Dec 2023</p>
+              <div class="project-gallery">
+                <div data-kind="image" data-src="assets/projects/eagle-project.jpg" data-label="Finished cabinets"></div>
+                <div data-kind="image" data-src="assets/action/eagle-project-cut.jpg" data-label="Cutting lumber"></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/eagle-workbook.pdf"
+                  data-thumb="assets/projects/thumbs/eagle-workbook.jpg"
+                  data-label="Workbook"
+                ></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/eagle-drawings-materials.pdf"
+                  data-thumb="assets/projects/thumbs/eagle-drawings-materials.jpg"
+                  data-label="Drawings"
+                ></div>
+                <div
+                  data-kind="pdf"
+                  data-src="assets/projects/eagle-photos.pdf"
+                  data-thumb="assets/projects/thumbs/eagle-photos.jpg"
+                  data-label="Photos"
+                ></div>
+              </div>
+              <ul>
+                <li>I carried out a service project where I spent 100+ hours designing, planning, and managing/leading volunteers in the construction of 2 uniform cabinets for Northgate High School's Marching Band &amp; Auxiliary.</li>
+                <li>I had to create 3D Models on Sketch Up, source materials, manage a budget and the bill of materials (BOM), and enforced a strict safety code as I managed volunteers that helped saw, drill, and paint the cabinets.</li>
+              </ul>
               <div class="project-links">
                 <a href="assets/projects/eagle-workbook.pdf" target="_blank" rel="noreferrer">Workbook</a>
                 <a href="assets/projects/eagle-drawings-materials.pdf" target="_blank" rel="noreferrer">Drawings</a>
                 <a href="assets/projects/eagle-photos.pdf" target="_blank" rel="noreferrer">Photos</a>
               </div>
-            </div>
+            </template>
           </article>
         </div>
       </section>
@@ -1143,6 +1541,20 @@
       <span>CalSol Electrical PM · UC Berkeley EECS</span>
     </footer>
 
-    <script src="js/main.js"></script>
+    <div class="project-modal" id="project-modal" hidden>
+      <div class="project-modal-backdrop" data-close-modal></div>
+      <div
+        class="project-modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        tabindex="-1"
+      >
+        <button class="project-modal-close" type="button" data-close-modal>Close</button>
+        <div class="project-modal-content"></div>
+      </div>
+    </div>
+
+    <script src="js/main.js?v=project-modal-1"></script>
   </body>
 </html>
