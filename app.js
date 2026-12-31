@@ -378,3 +378,35 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
     headingObserver.observe(heading);
   });
 }
+
+const vehicleSystem=$('#system-card');
+if(vehicleSystem){
+  const systems=[
+    ['Solar array','Feeds energy into the high-voltage system. The ','Power distribution board','power-distribution',' I designed precharges this circuit before connecting it.'],
+    ['Driver controls',"I raced Excalibur at the American Solar Challenge. On the electrical team, I've worked extensively on the schematic, layout, and firmware for the steering, lights, and sensors PCBs"],
+    ['CAN network','CAN is the shared communication bus for vehicle subsystems. I designed a common ','ESP32 development board','esp32',' for that network and built a Raspberry Pi test bench for flashing and monitoring boards.'],
+    ['Motors','Drives the car from the high-voltage system. The ','Power distribution board','power-distribution',' I designed precharges this circuit before connecting it.'],
+    ['Battery pack',"A 150V battery pack that stores the car's energy. The ",'Battery module sense PCB','battery-sensing',' I helped design monitor voltage and temperature across 18+ lithium-ion modules, with isolated isoSPI communication for the BMS.']
+  ];
+  all('.pin[data-detail]').forEach(button=>button.addEventListener('click',()=>{
+    const system=systems[Number(button.dataset.detail)];
+    if(!system)return;
+    vehicleSystem.querySelector('h3').textContent=system[0];
+    const paragraph=vehicleSystem.querySelector('p');
+    paragraph.replaceChildren(document.createTextNode(system[1]));
+    if(system[2]){
+      const link=document.createElement('a');
+      link.className='textlink';
+      link.textContent=system[2];
+      link.href='#project-'+system[3];
+      paragraph.append(link,document.createTextNode(system[4]));
+    }else{
+      paragraph.append('.');
+    }
+    vehicleSystem.hidden=false;
+    all('.pin[data-detail]').forEach(pin=>pin.setAttribute('aria-pressed',String(pin===button)));
+  }));
+  if(matchMedia('(min-width: 801px)').matches){
+    $('.pin[data-detail="2"]')?.click();
+  }
+}

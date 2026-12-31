@@ -1066,3 +1066,115 @@ header { position: sticky; }
   #projects .card:hover { transform: translateY(-4px); }
   #projects .list .card:hover { transform: none; }
 }
+
+@media(min-width:801px) {
+  .vehicle-story { grid-template-columns: 58% 38%; gap: 4%; }
+  .vehicle-story > div:first-child { grid-column: 2; grid-row: 1; }
+  .vehicle-story > .vehicle { grid-column: 1; grid-row: 1; }
+}
+@media(min-width:801px) and (max-width:1050px) {
+  .vehicle-story { grid-template-columns: 61% 36%; gap: 3%; }
+}
+
+@media(min-width:801px) {
+  .spotlight::before {
+    mask-image: linear-gradient(90deg,black 30%,transparent 72%);
+  }
+}
+@media(max-width:800px) {
+  .spotlight::before {
+    mask-image: linear-gradient(0deg,black 15%,transparent 72%);
+  }
+}
+
+.vehicle .p4 { left: 4.6%; top: 83%; }
+.vehicle .p5 { left: 34%; top: 96%; }
+@media(max-width:580px) {
+  .vehicle .p4,.vehicle .p5 { font-size: .68rem; }
+}
+
+.vehicle .p4 { left: auto; right: 4.6%; top: 74%; }
+.vehicle .p5 { left: 22%; top: 96%; }
+
+.vehicle .p3 { flex-direction: row-reverse; }
+
+.vehicle .p3 {
+  left: 72%;
+  right: auto;
+  flex-direction: row;
+}
+
+.vehicle .p3 { left: 45%; right: auto; top: 84.8%; }
+
+.vehicle .p5 { top: 88.5%; }
+.vehicle .p3 { top: 91%; }
+.vehicle .p4 { top: 80%; }
+
+.vehicle .p5 { left: 14%; top: 78%; }
+
+.vehicle .p5 { top: 81%; }
+.vehicle .p4 { top: 83%; }
+
+.vehicle .p5 { top: 84%; }
+.vehicle .p4 { top: 86%; }
+
+/* These labels sit below their horizontal leader lines at every viewport size. */
+.vehicle .p3,.vehicle .p4,.vehicle .p5 {
+  transform: none;
+  padding-top: 3px;
+  padding-bottom: 0;
+}
+.vehicle .p3 { top: 91%; }
+.vehicle .p4 { top: 86.3%; }
+.vehicle .p5 { top: 84.05%; }
+
+.vehicle .p3 { top: 86.9%; }
+.vehicle .p4 { top: 82.2%; }
+.vehicle .p5 { top: 79.9%; }
+
+@media(min-width:801px) {
+  .vehicle-story > .vehicle { transform: translateY(-24px); }
+}
+@media(max-width:800px) {
+  .vehicle-story > .vehicle { margin-top: 8px; }
+}
+
+.vehicle .caption { position: relative; top: 30px; }
+
+.vehicle .p3 { top: 88.95%; }
+.vehicle .p4 { top: 84.25%; }
+.vehicle .p5 { top: 81.95%; }
+
+.system-card {
+  margin-top: 16px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid #d2a640;
+  border-radius: 10px;
+}
+.system-card h3 { margin: 6px 0; }
+.system-card p { margin-bottom: 10px; }
+.vehicle .pin[aria-pressed=true] { color: var(--blue); font-weight: 700; }
+
+.vehicle .pin[aria-pressed=true] {
+  color: #674704;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #b48619;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.vehicle .pin[aria-pressed=true]::before {
+  background: #fdc72e;
+  border-color: #96700d;
+  color: #17191b;
+}
+
+.vehicle .pin[aria-pressed=true] { text-decoration: none; }
+.vehicle .pin[aria-pressed=true] > span {
+  text-decoration: underline;
+  text-decoration-color: #b48619;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
