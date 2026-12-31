@@ -1,6 +1,6 @@
 # Ahmed Alhakem · Portfolio
 
-Personal website for [ahmeda-42.github.io](https://ahmeda-42.github.io).
+Static portfolio featuring engineering projects, case studies, experience, skills, coursework, and life outside the lab.
 
 ## Local preview
 
@@ -8,4 +8,6 @@ Personal website for [ahmeda-42.github.io](https://ahmeda-42.github.io).
 python3 -m http.server 8080
 ```
 
-Then open [http://localhost:8080](http://localhost:8080).
+Open http://localhost:8080.
+
+Project details live in modal templates in index.html. Shared styles, scripts, and media are served directly from the repository root for GitHub Pages.
