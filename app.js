@@ -126,6 +126,14 @@ if ($('.collage')) {
   update();
 
   const modes=all('.modes button');
+  const phoneLayout=matchMedia('(max-width: 640px)');
+  function setDefaultLayout(){
+    const list=phoneLayout.matches;
+    $('.cards').classList.toggle('list',list);
+    modes.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===(list?1:0))));
+  }
+  setDefaultLayout();
+  phoneLayout.addEventListener('change',setDefaultLayout);
   modes.forEach((button,i)=>button.onclick=()=>{
     modes.forEach(b=>b.setAttribute('aria-pressed',b===button));
     $('.cards').classList.toggle('list',i===1);
