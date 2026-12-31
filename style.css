@@ -850,3 +850,33 @@ header:not(.with-photo) .avatar,header.with-photo .brand svg{display:none}
   }
   #about .about-links { flex-shrink: 0; }
 }
+
+.project-resources {
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.resource-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.resource-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.resource-links a:hover,.resource-links a:focus-visible {
+  background: #fff3d5;
+  border-color: var(--blue);
+}
+
+.gallery .resource-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.38;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--pale);
+}

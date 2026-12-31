@@ -28,7 +28,15 @@ document.addEventListener('click',e=>{
  const gallery=b.closest('.gallery');
  if(!gallery)return;
  gallery.querySelectorAll('video').forEach(v=>v.pause());
- gallery.querySelectorAll('figure').forEach((f,i)=>f.hidden=i!==Number(b.dataset.pos));
+ gallery.querySelectorAll('figure').forEach((figure,i)=>{
+   const selected=i===Number(b.dataset.pos);
+   figure.hidden=!selected;
+   const frame=figure.querySelector('iframe[data-src]');
+   if(frame){
+     if(selected && !frame.hasAttribute('src'))frame.src=frame.dataset.src;
+     if(!selected)frame.removeAttribute('src');
+   }
+ });
  gallery.querySelectorAll('[data-pos]').forEach(a=>a.setAttribute('aria-pressed',a===b));
 });
 if($('.hero')){
@@ -176,20 +184,65 @@ if(projectDialog){
    const content=projectDialog.querySelector('.project-dialog-content');
    content.replaceChildren(cases.get(href).content.cloneNode(true));
    content.querySelectorAll('.gallery').forEach(gallery=>{
+     let choices=gallery.querySelector('.choices');
+     if(!choices){
+       choices=document.createElement('div');
+       choices.className='choices';
+       gallery.append(choices);
+     }
+     content.querySelectorAll('.resource-links a').forEach(link=>{
+       const url=new URL(link.href,location.href);
+       const pdf=url.pathname.toLowerCase().endsWith('.pdf');
+       const youtube=['www.youtube.com','youtube.com','youtu.be'].includes(url.hostname);
+       if(!pdf && !youtube)return;
+       const id=youtube?(url.hostname==='youtu.be'?url.pathname.slice(1):url.searchParams.get('v')):null;
+       if(youtube && !id)return;
+       const figure=document.createElement('figure');
+       figure.hidden=true;
+       const label=link.textContent.trim();
+       const frame=document.createElement('iframe');
+       frame.title=label;
+       frame.className='resource-frame';
+       frame.dataset.src=pdf?url.href:'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id);
+       frame.allowFullscreen=true;
+       if(youtube)frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+       if(youtube){
+         figure.dataset.thumb='https://img.youtube.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg';
+       }else{
+         const name=url.pathname.split('/').pop().replace(/\.pdf$/i,'');
+         const thumbs=['bluetooth-vehicle-writeup','guitar-treble-writeup','hydratrack-poster','eagle-workbook','eagle-drawings-materials','eagle-photos'];
+         if(thumbs.includes(name)){
+           const base=url.pathname.slice(0,url.pathname.lastIndexOf('/')+1);
+           figure.dataset.thumb=base+'thumbs/'+name+'.jpg';
+         }
+         figure.dataset.kind='pdf';
+       }
+       const caption=document.createElement('figcaption');
+       caption.textContent=label;
+       figure.append(frame,caption);
+       gallery.insertBefore(figure,choices);
+     });
      const figures=[...gallery.querySelectorAll('figure')];
-     const choices=gallery.querySelector('.choices');
-     if(!choices || figures.length<2)return;
+     if(figures.length<2)return;
+     figures.forEach((figure,i)=>{
+       if(choices.querySelector('[data-pos="'+i+'"]'))return;
+       const button=document.createElement('button');
+       button.type='button';
+       button.dataset.pos=i;
+       button.setAttribute('aria-pressed',String(i===0));
+       choices.append(button);
+     });
      choices.classList.add('gallery-thumbnails');
      choices.setAttribute('aria-label','Project media');
      figures.forEach((figure,i)=>{
        const button=choices.querySelector('[data-pos="'+i+'"]');
        if(!button)return;
        const media=figure.querySelector('img,video');
-       const src=media?.getAttribute('poster')||media?.getAttribute('src');
+       const src=figure.dataset.thumb||media?.getAttribute('poster')||media?.getAttribute('src');
        const label=figure.querySelector('figcaption')?.textContent||'Media '+(i+1);
        button.replaceChildren();
        button.setAttribute('aria-label',label);
-       if(src && (media.tagName==='IMG'||media.hasAttribute('poster'))){
+       if(src && (figure.dataset.thumb || media?.tagName==='IMG'||media?.hasAttribute('poster'))){
          const image=document.createElement('img');
          image.src=src;
          image.alt='';
@@ -197,7 +250,7 @@ if(projectDialog){
        }else{
          const icon=document.createElement('span');
          icon.className='thumbnail-play';
-         icon.textContent='▶';
+         icon.textContent=figure.dataset.kind==='pdf'?'PDF':'▶';
          icon.setAttribute('aria-hidden','true');
          button.append(icon);
        }
