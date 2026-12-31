@@ -307,3 +307,74 @@ if(scrollTrack){
   new ResizeObserver(scheduleScrollTrack).observe(document.body);
   updateScrollTrack();
 }
+
+// Replay achievement counts when the stats re-enter the viewport.
+const stats=$('.about-stats');
+if(stats && 'IntersectionObserver' in window){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const values=[...stats.querySelectorAll('strong')].map(el=>{
+    const original=el.textContent.trim();
+    const match=original.match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if(!match)return null;
+    const visual=document.createElement('span');
+    visual.setAttribute('aria-hidden','true');
+    visual.textContent=original;
+    const accessible=document.createElement('span');
+    accessible.className='stat-accessible';
+    accessible.textContent=original;
+    el.replaceChildren(visual,accessible);
+    return {visual,original,target:Number(match[1]),suffix:match[2],
+      decimals:(match[1].split('.')[1]||'').length};
+  });
+  let generation=0;
+  let visible=false;
+  function reset(){
+    generation++;
+    stats.classList.remove('stats-visible');
+    values.forEach(item=>{if(item)item.visual.textContent=item.original});
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting){
+      visible=false;
+      reset();
+      return;
+    }
+    if(visible)return;
+    visible=true;
+    if(motion.matches)return;
+    const run=++generation;
+    stats.classList.add('stats-visible');
+    values.forEach((item,index)=>{
+      if(!item)return;
+      let start;
+      function tick(time){
+        if(run!==generation)return;
+        if(motion.matches){item.visual.textContent=item.original;return}
+        if(start===undefined)start=time;
+        const progress=Math.min(1,(time-start)/1100);
+        const eased=1-Math.pow(1-progress,3);
+        const value=item.decimals?(item.target*eased).toFixed(item.decimals):String(Math.round(item.target*eased));
+        item.visual.textContent=value+item.suffix;
+        if(progress<1)requestAnimationFrame(tick);
+        else item.visual.textContent=item.original;
+      }
+      setTimeout(()=>requestAnimationFrame(tick),index*90);
+    });
+  },{threshold:.15});
+  observer.observe(stats);
+  motion.addEventListener('change',()=>{if(motion.matches)reset()});
+}
+
+// Draw section accents as headings enter the viewport.
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const headings=all('main section h2').filter(el=>!el.closest('template') && !el.classList.contains('case-title'));
+  const headingObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      entry.target.classList.toggle('heading-visible',entry.isIntersecting);
+    });
+  },{threshold:.25});
+  headings.forEach(heading=>{
+    heading.classList.add('animated-heading');
+    headingObserver.observe(heading);
+  });
+}
