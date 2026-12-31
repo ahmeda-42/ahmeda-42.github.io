@@ -69,39 +69,54 @@ if($('.hero')){
 if ($('.collage')) {
   const panel=$('.collage'), toggle=$('.motion'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=reduced.matches || Boolean(navigator.connection?.saveData);
-  let visible=false, frame=0, prev=0;
+  let visible=false, frame=0, prev=0, lastSwap=0;
   const lanes=all('.lane').map((lane,n)=>({
-    el:lane, n, tiles:[...lane.children], offset:n===0?-.53:-.02,
-    direction:n===0?-1:1, stop:false
+    el:lane,n,tiles:[...lane.children],offset:n===0?-.53:-.02,
+    direction:n===0?-1:1,stop:false
   }));
   const ready=()=>visible&&!paused&&!document.hidden&&!$('dialog[open]');
   const media=new Set();
   const play=v=>{v.muted=true;v.play().catch(()=>{})};
-  // Wrap the real frames at the ends, so no duplicate links or duplicate video downloads.
   function draw(dt){
     for(const strip of lanes){
       const len=strip.tiles.length;
-      if(!strip.stop) strip.offset=(strip.offset+strip.direction*dt*(strip.n ? .095 : .112))%len;
+      if(!strip.stop)strip.offset=(strip.offset+strip.direction*dt*(strip.n ? .095 : .112))%len;
       strip.tiles.forEach((tile,i)=>{
         const y=((i+strip.offset+1.35+len)%len)-1.35;
         tile.style.transform='translate3d(0,'+(y*100).toFixed(3)+'%,0)';
       });
     }
   }
-  function run(t){
-    draw(prev?Math.min(.07,(t-prev)/1000):0);prev=t;
+  // Exchange tiles only when both are completely outside the visible gallery.
+  function swapHiddenTiles(){
+    if(lanes.length!==2 || lanes.some(l=>l.stop))return false;
+    const bounds=panel.getBoundingClientRect();
+    const hidden=lanes.map(l=>l.tiles.map((tile,i)=>({tile,i})).filter(({tile})=>{
+      const r=tile.getBoundingClientRect();
+      return r.bottom<bounds.top-8 || r.top>bounds.bottom+8;
+    }));
+    if(!hidden[0].length || !hidden[1].length)return false;
+    const a=hidden[0][Math.floor(Math.random()*hidden[0].length)];
+    const b=hidden[1][Math.floor(Math.random()*hidden[1].length)];
+    lanes[0].tiles[a.i]=b.tile;lanes[1].tiles[b.i]=a.tile;
+    lanes[0].el.append(b.tile);lanes[1].el.append(a.tile);
+    return true;
+  }
+  function run(time){
+    if(prev)draw(Math.min(.07,(time-prev)/1000));
+    prev=time;
+    if(time-lastSwap>8000 && swapHiddenTiles()){lastSwap=time;draw(0)}
     frame=requestAnimationFrame(run);
   }
   const watchMedia=new IntersectionObserver(entries=>{
     entries.forEach(({target:v,isIntersecting})=>{
       if(isIntersecting){media.add(v);if(ready())play(v)}
       else{media.delete(v);v.pause()}
-    })
+    });
   },{root:panel});
-  all('.tile video').forEach(v=>watchMedia.observe(v));
+  panel.querySelectorAll('video').forEach(v=>watchMedia.observe(v));
   function update(){
-    cancelAnimationFrame(frame);
-    prev=0;
+    cancelAnimationFrame(frame);prev=0;
     toggle.setAttribute('aria-label',paused?'Play collage':'Pause collage');
     toggle.title=toggle.getAttribute('aria-label');
     toggle.classList.toggle('stopped',paused);
@@ -119,11 +134,11 @@ if ($('.collage')) {
   toggle.onclick=()=>{paused=!paused;update()};
   document.addEventListener('visibilitychange',update);
   reduced.addEventListener('change',()=>{paused=reduced.matches;update()});
-  new MutationObserver(update).observe(viewer,{attributes:true,attributeFilter:['open']});
+  [$('#viewer'),$('#project-dialog')].filter(Boolean).forEach(dialog=>
+    new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']}));
   new IntersectionObserver(([entry])=>{
     visible=entry.isIntersecting && entry.intersectionRatio>.025;update();
   },{rootMargin:'-82px 0px 0px',threshold:[0,.026]}).observe(panel);
-
   update();
 
   const modes=all('.modes button');
