@@ -959,3 +959,50 @@ header:not(.with-photo) .avatar,header.with-photo .brand svg{display:none}
   #experience .job { display: flex; flex-direction: column; gap: 7px; padding: 20px 0; }
   #experience .job .meta { padding: 0; }
 }
+
+/* Solar car scroll indicator */
+header { position: sticky; }
+.scroll-track {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ffc54830;
+  pointer-events: none;
+  --progress: 0;
+}
+.scroll-fill {
+  width: calc(var(--progress) * 100%);
+  height: 100%;
+  background: var(--gold);
+}
+.scroll-car {
+  position: absolute;
+  width: 38px;
+  height: 19px;
+  bottom: 1px;
+  left: calc(var(--progress) * (100% - 38px));
+  filter: drop-shadow(0 1px 2px #0005);
+}
+@media(max-width:640px) {
+  .scroll-car { width: 30px; height: 15px; left: calc(var(--progress) * (100% - 30px)); }
+}
+
+.scroll-car {
+  width: 74px;
+  height: auto;
+  left: calc(var(--progress) * (100% - 74px));
+  bottom: 1px;
+}
+.scroll-car .wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(calc(var(--progress) * 9000deg));
+}
+@media(max-width:640px) {
+  .scroll-car { width: 56px; height: auto; left: calc(var(--progress) * (100% - 56px)); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scroll-car .wheel { transform: none; }
+}

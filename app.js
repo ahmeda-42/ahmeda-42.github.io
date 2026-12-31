@@ -288,3 +288,22 @@ if(projectDialog){
    opener=null;
  });
 }
+
+const scrollTrack=$('.scroll-track');
+if(scrollTrack){
+  let pending=false;
+  function updateScrollTrack(){
+    const available=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=available>0?Math.min(1,Math.max(0,window.scrollY/available)):0;
+    scrollTrack.style.setProperty('--progress',progress);
+    pending=false;
+  }
+  function scheduleScrollTrack(){
+    if(!pending){pending=true;requestAnimationFrame(updateScrollTrack)}
+  }
+  window.addEventListener('scroll',scheduleScrollTrack,{passive:true});
+  window.addEventListener('resize',scheduleScrollTrack);
+  window.addEventListener('load',scheduleScrollTrack);
+  new ResizeObserver(scheduleScrollTrack).observe(document.body);
+  updateScrollTrack();
+}
