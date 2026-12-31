@@ -100,7 +100,8 @@ if ($('.collage')) {
   },{root:panel});
   all('.tile video').forEach(v=>watchMedia.observe(v));
   function update(){
-    cancelAnimationFrame(frame);prev=0;
+    cancelAnimationFrame(frame);
+    prev=0;
     toggle.setAttribute('aria-label',paused?'Play collage':'Pause collage');
     toggle.title=toggle.getAttribute('aria-label');
     toggle.classList.toggle('stopped',paused);
@@ -409,4 +410,53 @@ if(vehicleSystem){
   if(matchMedia('(min-width: 801px)').matches){
     $('.pin[data-detail="2"]')?.click();
   }
+}
+
+// Illustrative vehicle power-on sequence.
+const powerButton=$('.power-toggle');
+if(powerButton){
+  const vehicle=$('.vehicle');
+  all('.diagram-wires .wire-base').forEach(base=>{
+    const glow=base.cloneNode();
+    glow.classList.remove('wire-base');
+    glow.classList.add('wire-glow');
+    glow.setAttribute('pathLength','100');
+    base.after(glow);
+  });
+  const status=$('.power-status');
+  const pins=all('.vehicle .pin[data-detail]');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let powered=false,frame=0;
+  function setPin(id,state){
+    const pin=pins.find(p=>p.dataset.detail===String(id));
+    if(pin)pin.dataset.powerState=state;
+    return pin;
+  }
+  powerButton.addEventListener('click',()=>{
+    powered=!powered;
+    cancelAnimationFrame(frame);
+    vehicle.style.setProperty('--wire-charge','0');
+    powerButton.setAttribute('aria-pressed',String(powered));
+    powerButton.querySelector('span').textContent=powered?'Power off':'Power on';
+    pins.forEach(pin=>{delete pin.dataset.powerState;pin.style.removeProperty('--charge')});
+    if(!powered){status.textContent='Simulation off';return}
+    [4,2,1].forEach(id=>setPin(id,'on'));
+    const charging=[setPin(3,'charging'),setPin(0,'charging')].filter(Boolean);
+    status.textContent='Precharging…';
+    function complete(){
+      charging.forEach(pin=>{pin.dataset.powerState='on';pin.style.removeProperty('--charge')});
+      status.textContent='All systems on';
+    }
+    if(motion.matches){complete();return}
+    let start;
+    function tick(time){
+      if(start===undefined)start=time;
+      const progress=Math.min(1,(time-start)/3000);
+      vehicle.style.setProperty('--wire-charge',String(progress*100));
+      charging.forEach(pin=>pin.style.setProperty('--charge',(progress*100)+'%'));
+      if(progress<1)frame=requestAnimationFrame(tick);
+      else complete();
+    }
+    frame=requestAnimationFrame(tick);
+  });
 }

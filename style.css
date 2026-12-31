@@ -1178,3 +1178,63 @@ header { position: sticky; }
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+
+.vehicle-power {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px; margin: 16px 0;
+}
+.power-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 15px; border: 1px solid var(--rule);
+  border-radius: 8px; background: white; font-weight: 700;
+}
+.power-toggle svg { width: 20px; height: 20px; }
+.power-toggle[aria-pressed=true] { border-color: #24845b; color: #176744; background: #e8f5ed; }
+.power-status { font: 400 .78rem/1.4 Mono, monospace; color: var(--sub); }
+.vehicle .pin[data-power-state=on]::before {
+  background: #218455; border-color: #218455; color: white; content: '✓';
+}
+.vehicle .pin[data-power-state=charging]::before {
+  content: ''; border-color: #b78a1b;
+  background: conic-gradient(#e7ac1e var(--charge,0%),#f4e9c8 0);
+}
+
+/* Vehicle wiring follows the simulated power states. */
+.vehicle { --wire-charge: 0; }
+.diagram-wires .wire-base {
+  stroke: #785410;
+  stroke-width: 1.3;
+  opacity: .7;
+}
+.diagram-wires .wire-glow {
+  stroke: #ffc843;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+  pointer-events: none;
+}
+.vehicle:has(.pin[data-detail="0"][data-power-state="on"]) .wire-glow[data-wire="0"],
+.vehicle:has(.pin[data-detail="1"][data-power-state="on"]) .wire-glow[data-wire="1"],
+.vehicle:has(.pin[data-detail="2"][data-power-state="on"]) .wire-glow[data-wire="2"],
+.vehicle:has(.pin[data-detail="3"][data-power-state="on"]) .wire-glow[data-wire="3"],
+.vehicle:has(.pin[data-detail="4"][data-power-state="on"]) .wire-glow[data-wire="4"] {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px #ffb91c);
+}
+.vehicle:has(.pin[data-detail="0"][data-power-state="charging"]) .wire-glow[data-wire="0"],
+.vehicle:has(.pin[data-detail="3"][data-power-state="charging"]) .wire-glow[data-wire="3"] {
+  opacity: 1;
+  stroke-dashoffset: calc(100 - var(--wire-charge));
+  filter: drop-shadow(0 0 4px #ffb91c);
+}
+
+.vehicle-power {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.vehicle-power > p { flex-basis: 100%; margin: 0; }
