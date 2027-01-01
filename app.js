@@ -12,7 +12,7 @@ function show(src,description,video=false){
   const m=document.createElement(video?'video':'img');
   if(video){m.controls=true;m.playsInline=true;m.setAttribute('aria-label',description)}
   else m.alt=description;
-  m.src=src.startsWith('assets/')?src:'media/'+src;
+  m.src=src.startsWith('assets/')?src:'assets/projects/'+src;
   stage.replaceChildren(m);viewer.showModal();
   if(video)m.play().catch(()=>{});
 }
@@ -168,7 +168,7 @@ if ($('.collage')) {
         video=document.createElement('video');
         video.muted=video.loop=video.playsInline=true;
         video.setAttribute('aria-hidden','true');
-        video.src='media/'+src+'.mp4';
+        video.src=({"ble-car": "assets/projects/bluetooth-vehicle/ble-car.mp4", "calsol-battery-box": "assets/projects/calsol-vehicle/calsol-battery-box.mp4", "robotic-arm": "assets/projects/extendable/robotic-arm.mp4", "drill-press": "assets/projects/hydratrack/drill-press.mp4", "audio-cnn-demo": "assets/projects/audio-cnn/audio-cnn-demo.mp4", "soldering-esp32": "assets/projects/esp32/soldering-esp32.mp4", "calsol-drive": "assets/projects/calsol-vehicle/calsol-drive.mp4"})[src] || 'assets/projects/esp32/'+src+'.mp4';
         photo.append(video);
         video.onplaying=()=>{if(wanted)video.classList.add('running')};
       }
@@ -237,7 +237,7 @@ if(projectDialog){
          const thumbs=['bluetooth-vehicle-writeup','guitar-treble-writeup','hydratrack-poster','eagle-workbook','eagle-drawings-materials','eagle-photos'];
          if(thumbs.includes(name)){
            const base=url.pathname.slice(0,url.pathname.lastIndexOf('/')+1);
-           figure.dataset.thumb=base+'thumbs/'+name+'.jpg';
+           figure.dataset.thumb=base+name+'.jpg';
          }
          figure.dataset.kind='pdf';
        }
