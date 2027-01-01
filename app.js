@@ -449,8 +449,8 @@ if(vehicleSystem){
   const viewport=vehicleSystem.querySelector('.system-gallery-window');
   const track=vehicleSystem.querySelector('.system-gallery-track');
   const dots=$('.system-dots');
-  const prevEdge=vehicleSystem.querySelector('.gallery-edge-prev');
-  const nextEdge=vehicleSystem.querySelector('.gallery-edge-next');
+  const prevEdge=$('.gallery-edge-prev');
+  const nextEdge=$('.gallery-edge-next');
   let active=2;
   orderedSystems.forEach((system,index)=>{
     const slide=document.createElement('article');
@@ -528,10 +528,25 @@ if(vehicleSystem){
   viewport.addEventListener('touchend',event=>finishSwipe(event),{passive:true});
   viewport.addEventListener('touchcancel',event=>finishSwipe(event,true),{passive:true});
   showSystem(2,true);
+  function fitCardText(){
+    if(!viewport.clientWidth || !viewport.clientHeight)return;
+    let scale=1;
+    vehicleSystem.style.setProperty('--fit-scale',scale);
+    while(scale>.65 && [...track.children].some(slide=>slide.scrollHeight>slide.clientHeight+1)){
+      scale-=.025;
+      vehicleSystem.style.setProperty('--fit-scale',scale);
+    }
+  }
+  if('ResizeObserver' in window)new ResizeObserver(fitCardText).observe(viewport);
+  else addEventListener('resize',fitCardText);
+  document.fonts?.ready.then(fitCardText);
+  requestAnimationFrame(fitCardText);
   requestAnimationFrame(()=>requestAnimationFrame(()=>track.classList.remove('instant')));
 }
 
 // Illustrative vehicle power-on sequence.
+const steeringPower=$('.steering-power');
+if(steeringPower)steeringPower.addEventListener('click',()=>$('.power-toggle').click());
 const powerButton=$('.power-toggle');
 if(powerButton){
   const vehicle=$('.vehicle');

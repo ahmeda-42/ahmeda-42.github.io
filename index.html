@@ -85,21 +85,28 @@
 </div>
 <div class="under"><button class="textlink" id="seeall">Show all 22 projects</button></div></section><section class="spotlight" id="calsol">
  <div class="wrap vehicle-story">
-  <div><p class="eyebrow">CalSol &nbsp; / &nbsp; Vehicle systems</p>
-  <h2>From the bench <br>to the racetrack.</h2>
+  <div>
 
-  <p class="guide">I lead the electrical team for CalSol’s 11th-generation car. Select a block to see what it does and what I worked on.</p>
+<p class="eyebrow">Steering Wheel Guide</p>
+  <p class="guide">I lead the electrical team for CalSol’s 11th-generation car. Select a System to see what it does and what I worked on. Press the power button to simulate start up and precharge of the car controlled by the <a class="textlink" href="#project-power-distribution">Power distribution board</a> I designed.</p>
 
+<div class="steering-stage">
+<img class="steering-image" src="media/steering-display.png" alt="">
 <div class="system-card" id="system-card" hidden aria-live="polite">
   <div class="system-gallery-window"><div class="system-gallery-track"></div></div>
+</div>
   <button type="button" class="gallery-edge gallery-edge-prev" aria-label="Previous system">‹</button>
   <button type="button" class="gallery-edge gallery-edge-next" aria-label="Next system">›</button>
-</div>
 <div class="system-gallery-controls" aria-label="System gallery navigation">
   <div class="system-dots" aria-label="Choose system"></div>
 </div>
+<button type="button" class="steering-power" aria-label="Toggle vehicle power"></button>
+</div>
+
 
   </div><div class="vehicle-visual">
+<div class="vehicle-heading">
+  <h2>From the bench <br>to the racetrack.</h2></div>
 <div class="vehicle"><div class="art">
 <svg class="car" viewBox="150 202 800 489" role="img" aria-label="Excalibur, Berkeley’s tenth-generation solar race car">
 <defs><clipPath id="body"><path d="M190 465 Q192 456 215 449 Q292 417 471 413 L543 362 Q579 346 607 347 Q681 345 723 382 Q741 393 754 419 C809 421 897 431 908 444 L911 450 L906 487 Q894 505 818 516 Q797 548 764 525 L542 545 L508 548 Q479 581 445 547 L387 544 Q358 561 333 534 L197 510 Q191 509 190 465Z"/></clipPath><radialGradient id="shade"><stop stop-color="#071637" stop-opacity=".67"/><stop offset="1" stop-color="#142440" stop-opacity="0"/></radialGradient></defs>
@@ -122,13 +129,9 @@
 <button class="pin p4" data-detail="3"><span>Motors</span></button>
 <button class="pin p5" data-detail="4"><span>Battery pack</span></button>
 <button class="pin p1" data-detail="0"><span>Solar array</span></button><button class="pin p2" data-detail="1"><span>Driver controls</span></button><button class="pin p3" data-detail="2"><span>CAN network</span></button>
-</div></div>
-<div class="vehicle-power">
-  <p>Simulate start up of the car controlled by the <a class="textlink" href="#project-power-distribution">Power distribution board</a> I designed</p>
-  <button class="power-toggle" type="button" aria-pressed="false">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9m-5.7-6a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <span>Power on</span>
-  </button>
+</div><div class="caption excalibur-caption">Excalibur &nbsp; / &nbsp; CalSol Solar Vehicle</div></div>
+<div hidden>
+  <button class="power-toggle" type="button" aria-pressed="false"><span>Power on</span></button>
   <span class="power-status" role="status">Simulation off</span>
 </div>
 </div>
