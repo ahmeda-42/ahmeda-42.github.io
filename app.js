@@ -307,11 +307,45 @@ if(projectDialog){
 
 const scrollTrack=$('.scroll-track');
 if(scrollTrack){
+  const handle=scrollTrack.querySelector('.scroll-handle');
+  let dragging=false;
+  function seek(fraction){
+    const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+    window.scrollTo({top:Math.max(0,Math.min(1,fraction))*max,behavior:'instant'});
+    scheduleScrollTrack();
+  }
+  function seekPointer(e){
+    const rect=scrollTrack.getBoundingClientRect();
+    const width=handle.offsetWidth;
+    seek((e.clientX-rect.left-width/2)/Math.max(1,rect.width-width));
+  }
+  handle?.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    dragging=true;
+    handle.setPointerCapture(e.pointerId);
+    handle.classList.add('dragging');
+    e.preventDefault();
+  });
+  handle?.addEventListener('pointermove',e=>{if(dragging)seekPointer(e)});
+  function stopDragging(){
+    dragging=false;
+    handle.classList.remove('dragging');
+  }
+  handle?.addEventListener('pointerup',stopDragging);
+  handle?.addEventListener('pointercancel',stopDragging);
+  handle?.addEventListener('lostpointercapture',stopDragging);
+  handle?.addEventListener('keydown',e=>{
+    const current=Number(handle.getAttribute('aria-valuenow'))/100;
+    const steps={ArrowLeft:-.02,ArrowDown:.02,ArrowRight:.02,ArrowUp:-.02,PageDown:.1,PageUp:-.1};
+    if(e.key==='Home'||e.key==='End'){e.preventDefault();seek(e.key==='Home'?0:1)}
+    else if(e.key in steps){e.preventDefault();seek(current+steps[e.key])}
+  });
   let pending=false;
   function updateScrollTrack(){
     const available=document.documentElement.scrollHeight-window.innerHeight;
     const progress=available>0?Math.min(1,Math.max(0,window.scrollY/available)):0;
     scrollTrack.style.setProperty('--progress',progress);
+    handle?.setAttribute('aria-valuenow',String(Math.round(progress*100)));
     pending=false;
   }
   function scheduleScrollTrack(){
@@ -389,6 +423,11 @@ if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: red
       entry.target.classList.toggle('heading-visible',entry.isIntersecting);
     });
   },{threshold:.25});
+  const contactLabel=$('#contact .eyebrow');
+  if(contactLabel){
+    contactLabel.classList.add('contact-label-animated');
+    headingObserver.observe(contactLabel);
+  }
   headings.forEach(heading=>{
     heading.classList.add('animated-heading');
     headingObserver.observe(heading);
