@@ -475,21 +475,37 @@ if(vehicleSystem){
     dot.addEventListener('click',()=>showSystem(index));
     dots.append(dot);
   });
+  const slides=[...track.children];
+  const before=slides.at(-1).cloneNode(true),after=slides[0].cloneNode(true);
+  [before,after].forEach(slide=>{slide.inert=true;slide.setAttribute('aria-hidden','true')});
+  track.prepend(before);
+  track.append(after);
+  let wrapTimer;
   function showSystem(index,instant=false){
-    active=Math.max(0,Math.min(systems.length-1,index));
+    clearTimeout(wrapTimer);
+    active=((index%systems.length)+systems.length)%systems.length;
     track.classList.toggle('instant',instant);
-    track.style.transform='translateX('+(-active*100)+'%)';
-    [...track.children].forEach((slide,i)=>{
+    track.style.transform='translateX('+(-(active+1)*100)+'%)';
+    slides.forEach((slide,i)=>{
       slide.inert=i!==active;
       slide.setAttribute('aria-hidden',String(i!==active));
     });
     [...dots.children].forEach((dot,i)=>dot.setAttribute('aria-current',String(i===active)));
-    prevEdge.disabled=active===0;
-    nextEdge.disabled=active===systems.length-1;
     systemPins.forEach(pin=>pin.setAttribute('aria-pressed',String(Number(pin.dataset.detail)===order[active])));
     vehicleSystem.hidden=false;
   }
-  function step(direction){showSystem(active+direction)}
+  function step(direction){
+    const target=active+direction;
+    if(target>=0 && target<systems.length){showSystem(target);return}
+    showSystem(target);
+    track.style.transform='translateX('+ (target<0?0:-(systems.length+1)*100) +'%)';
+    wrapTimer=setTimeout(()=>{
+      wrapTimer=null;
+      track.classList.add('instant');
+      track.style.transform='translateX('+ (-(active+1)*100) +'%)';
+      requestAnimationFrame(()=>requestAnimationFrame(()=>track.classList.remove('instant')));
+    },720);
+  }
   prevEdge.addEventListener('click',()=>step(-1));
   nextEdge.addEventListener('click',()=>step(1));
   systemPins.forEach(pin=>pin.addEventListener('click',()=>showSystem(order.indexOf(Number(pin.dataset.detail)))));
@@ -503,6 +519,10 @@ if(vehicleSystem){
   dots.addEventListener('keydown',galleryKeys);
   let start=null,dragging=false;
   viewport.addEventListener('touchstart',event=>{
+    if(wrapTimer){
+      showSystem(active,true);wrapTimer=null;
+      requestAnimationFrame(()=>track.classList.remove('instant'));
+    }
     const t=event.touches[0];
     start=[t.clientX,t.clientY];dragging=false;
   },{passive:true});
@@ -513,8 +533,7 @@ if(vehicleSystem){
     if(Math.abs(dx)>8 || dragging){
       dragging=true;
       track.classList.add('dragging');
-      const offset=(active===0 && dx>0 || active===systems.length-1 && dx<0)?dx*.25:dx;
-      track.style.transform='translateX(calc('+(-active*100)+'% + '+offset+'px))';
+      track.style.transform='translateX(calc('+(-(active+1)*100)+'% + '+dx+'px))';
     }
   },{passive:true});
   function finishSwipe(event,cancel=false){

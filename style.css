@@ -1742,3 +1742,7 @@ header { position: sticky; }
 .vehicle-visual > .vehicle-power { margin-top: 16px; border-top: 0; padding-top: 0; }
 .vehicle-story { padding-block: 4px 12px; }
 .vehicle-story > .vehicle-visual { transform: none; margin-top: -12px; }
+
+@media (max-width: 800px) {
+  .vehicle-story > div:first-child > .eyebrow { margin-top: 44px; }
+}
