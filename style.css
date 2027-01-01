@@ -1746,3 +1746,29 @@ header { position: sticky; }
 @media (max-width: 800px) {
   .vehicle-story > div:first-child > .eyebrow { margin-top: 44px; }
 }
+
+#life {
+  background: #f7f5ef url("media/life-background.jpeg") center / cover no-repeat;
+}
+@media (max-width: 800px) {
+  #life { background-size: auto 900px; background-repeat: repeat-y; background-position: center top; }
+}
+
+@media (min-width: 801px) {
+  #life {
+    background: #f7f5ef url("media/life-background-desktop-v4.jpeg") center / 100% 100% no-repeat;
+  }
+  #life > .wrap {
+    width: 76%;
+    max-width: 1250px;
+  }
+}
+
+@media (max-width: 800px) {
+  #life {
+    background-image: url("media/life-background-mobile.jpeg");
+    background-size: 100% auto;
+    background-position: center top;
+    background-repeat: repeat-y;
+  }
+}
