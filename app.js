@@ -417,7 +417,7 @@ if(stats && 'IntersectionObserver' in window){
 
 // Draw section accents as headings enter the viewport.
 if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const headings=all('main section h2').filter(el=>!el.closest('template') && !el.classList.contains('case-title'));
+  const headings=all('main section h2').filter(el=>!el.closest('template, .vehicle-story') && !el.classList.contains('case-title'));
   const headingObserver=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       entry.target.classList.toggle('heading-visible',entry.isIntersecting);
@@ -443,27 +443,92 @@ if(vehicleSystem){
     ['Motors','Drives the car from the high-voltage system. The ','Power distribution board','power-distribution',' I designed precharges this circuit before connecting it.'],
     ['Battery pack',"A 150V battery pack that stores the car's energy. The ",'Battery module sense PCB','battery-sensing',' I helped design monitor voltage and temperature across 18+ lithium-ion modules, with isolated isoSPI communication for the BMS.']
   ];
-  all('.pin[data-detail]').forEach(button=>button.addEventListener('click',()=>{
-    const system=systems[Number(button.dataset.detail)];
-    if(!system)return;
-    vehicleSystem.querySelector('h3').textContent=system[0];
-    const paragraph=vehicleSystem.querySelector('p');
-    paragraph.replaceChildren(document.createTextNode(system[1]));
+  const order=[0,4,2,3,1];
+  const orderedSystems=order.map(id=>systems[id]);
+  const systemPins=all('.pin[data-detail]');
+  const viewport=vehicleSystem.querySelector('.system-gallery-window');
+  const track=vehicleSystem.querySelector('.system-gallery-track');
+  const dots=$('.system-dots');
+  const prevEdge=vehicleSystem.querySelector('.gallery-edge-prev');
+  const nextEdge=vehicleSystem.querySelector('.gallery-edge-next');
+  let active=2;
+  orderedSystems.forEach((system,index)=>{
+    const slide=document.createElement('article');
+    slide.className='system-slide';
+    const heading=document.createElement('h3');
+    heading.textContent=system[0];
+    const paragraph=document.createElement('p');
+    paragraph.append(document.createTextNode(system[1]));
     if(system[2]){
       const link=document.createElement('a');
       link.className='textlink';
       link.textContent=system[2];
       link.href='#project-'+system[3];
       paragraph.append(link,document.createTextNode(system[4]));
-    }else{
-      paragraph.append('.');
-    }
+    }else paragraph.append('.');
+    slide.append(heading,paragraph);
+    track.append(slide);
+    const dot=document.createElement('button');
+    dot.type='button';
+    dot.className='system-dot';
+    dot.setAttribute('aria-label',system[0]);
+    dot.addEventListener('click',()=>showSystem(index));
+    dots.append(dot);
+  });
+  function showSystem(index,instant=false){
+    active=Math.max(0,Math.min(systems.length-1,index));
+    track.classList.toggle('instant',instant);
+    track.style.transform='translateX('+(-active*100)+'%)';
+    [...track.children].forEach((slide,i)=>{
+      slide.inert=i!==active;
+      slide.setAttribute('aria-hidden',String(i!==active));
+    });
+    [...dots.children].forEach((dot,i)=>dot.setAttribute('aria-current',String(i===active)));
+    prevEdge.disabled=active===0;
+    nextEdge.disabled=active===systems.length-1;
+    systemPins.forEach(pin=>pin.setAttribute('aria-pressed',String(Number(pin.dataset.detail)===order[active])));
     vehicleSystem.hidden=false;
-    all('.pin[data-detail]').forEach(pin=>pin.setAttribute('aria-pressed',String(pin===button)));
-  }));
-  if(matchMedia('(min-width: 801px)').matches){
-    $('.pin[data-detail="2"]')?.click();
   }
+  function step(direction){showSystem(active+direction)}
+  prevEdge.addEventListener('click',()=>step(-1));
+  nextEdge.addEventListener('click',()=>step(1));
+  systemPins.forEach(pin=>pin.addEventListener('click',()=>showSystem(order.indexOf(Number(pin.dataset.detail)))));
+  function galleryKeys(event){
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();step(event.key==='ArrowLeft'?-1:1);
+      if(dots.contains(event.target))dots.children[active].focus();
+    }
+  }
+  vehicleSystem.addEventListener('keydown',galleryKeys);
+  dots.addEventListener('keydown',galleryKeys);
+  let start=null,dragging=false;
+  viewport.addEventListener('touchstart',event=>{
+    const t=event.touches[0];
+    start=[t.clientX,t.clientY];dragging=false;
+  },{passive:true});
+  viewport.addEventListener('touchmove',event=>{
+    if(!start)return;
+    const t=event.touches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];
+    if(!dragging && Math.abs(dy)>Math.abs(dx) && Math.abs(dy)>10){start=null;return}
+    if(Math.abs(dx)>8 || dragging){
+      dragging=true;
+      track.classList.add('dragging');
+      const offset=(active===0 && dx>0 || active===systems.length-1 && dx<0)?dx*.25:dx;
+      track.style.transform='translateX(calc('+(-active*100)+'% + '+offset+'px))';
+    }
+  },{passive:true});
+  function finishSwipe(event,cancel=false){
+    if(!start)return;
+    const dx=event.changedTouches[0].clientX-start[0];
+    track.classList.remove('dragging');
+    if(dragging && !cancel && Math.abs(dx)>Math.min(60,viewport.clientWidth*.18))step(dx<0?1:-1);
+    else showSystem(active);
+    start=null;dragging=false;
+  }
+  viewport.addEventListener('touchend',event=>finishSwipe(event),{passive:true});
+  viewport.addEventListener('touchcancel',event=>finishSwipe(event,true),{passive:true});
+  showSystem(2,true);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>track.classList.remove('instant')));
 }
 
 // Illustrative vehicle power-on sequence.
@@ -480,7 +545,28 @@ if(powerButton){
   const status=$('.power-status');
   const pins=all('.vehicle .pin[data-detail]');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const fadeDuration=1000,prechargeDuration=5000;
+  vehicle.style.setProperty('--system-fade-duration',fadeDuration+'ms');
   let powered=false,frame=0;
+  const readouts=new Map();
+  const svgNS='http://www.w3.org/2000/svg';
+  const voltageLayer=document.createElementNS(svgNS,'g');
+  voltageLayer.setAttribute('class','wire-voltages');
+  voltageLayer.setAttribute('aria-hidden','true');
+  $('.vehicle .car').append(voltageLayer);
+  const tips=[[187,285,'start'],[883,294,'end'],[510,637,'start'],[910,614,'end'],[262,603,'start']];
+  tips.forEach(([x,y,anchor],id)=>{
+    const output=document.createElementNS(svgNS,'text');
+    output.setAttribute('x',x);
+    output.setAttribute('y',y+(id===0||id===1?19:-12));
+    output.setAttribute('text-anchor',anchor);
+    voltageLayer.append(output);
+    readouts.set(id,output);
+  });
+  function voltage(id,value){
+    const output=readouts.get(id);
+    if(output)output.textContent=Math.round(value)+' V';
+  }
   function setPin(id,state){
     const pin=pins.find(p=>p.dataset.detail===String(id));
     if(pin)pin.dataset.powerState=state;
@@ -493,11 +579,17 @@ if(powerButton){
     powerButton.setAttribute('aria-pressed',String(powered));
     powerButton.querySelector('span').textContent=powered?'Power off':'Power on';
     pins.forEach(pin=>{delete pin.dataset.powerState;pin.style.removeProperty('--charge')});
-    if(!powered){status.textContent='Simulation off';return}
+    if(!powered){
+      readouts.forEach(output=>output.textContent='');
+      status.textContent='Simulation off';return
+    }
+    [0,1,2,3,4].forEach(id=>voltage(id,0));
     [4,2,1].forEach(id=>setPin(id,'on'));
     const charging=[setPin(3,'charging'),setPin(0,'charging')].filter(Boolean);
     status.textContent='Precharging…';
     function complete(){
+      [0,3,4].forEach(id=>voltage(id,150));
+      [1,2].forEach(id=>voltage(id,24));
       charging.forEach(pin=>{pin.dataset.powerState='on';pin.style.removeProperty('--charge')});
       status.textContent='All systems on';
     }
@@ -505,8 +597,12 @@ if(powerButton){
     let start;
     function tick(time){
       if(start===undefined)start=time;
-      const progress=Math.min(1,(time-start)/3000);
+      const progress=Math.min(1,(time-start)/prechargeDuration);
+      const fadeProgress=Math.min(1,(time-start)/fadeDuration);
       vehicle.style.setProperty('--wire-charge',String(progress*100));
+      [0,3].forEach(id=>voltage(id,150*progress));
+      voltage(4,150*fadeProgress);
+      [1,2].forEach(id=>voltage(id,24*fadeProgress));
       charging.forEach(pin=>pin.style.setProperty('--charge',(progress*100)+'%'));
       if(progress<1)frame=requestAnimationFrame(tick);
       else complete();
